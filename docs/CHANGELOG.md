@@ -2,6 +2,12 @@
 
 
 
+
+## 2026-11-29 — Academy lowercase sheets a–e stored (Claude)
+
+- Owner handed over five lowercase study sheets (a, b, c, d, e; WebP 1536 × 1024, made with ChatGPT). Stored unchanged under `assets/design/reference/academy-lowercase/` with SHA-256 in `manifest.json` and 480 px thumbnails.
+- `README.md` states status (version 1, draft, not reviewed) and first observations (e.g. „Oberlänge“ on the a, „Auge“ for the counter of a/b/d, universal-looking percentages, stroke-order claims). No full correction list yet; not added to the gallery.
+
 ## 2026-11-20 — Archive: no stale app after a deploy; prominent original-image link (Claude)
 
 - After the Gate 3 deploy the owner still saw the old archive („Diesen Eintrag gibt es nicht“ on the new routes). The service worker fetched network-first, but through the browser's HTTP cache, which GitHub Pages allows to keep files for 10 minutes.
