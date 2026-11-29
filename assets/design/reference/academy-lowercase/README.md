@@ -2,7 +2,7 @@
 
 **Status:** Lernblätter Version 1 (Entwurf), vom Owner übergeben am 29.11.2026. Nicht inhaltlich geprüft, nicht druckfreigegeben.
 **Herkunft:** vom Owner (MrPavian) mit ChatGPT entwickelt; im Chat übergeben als WebP, 1536 × 1024. Die Dateien liegen unverändert hier, die SHA-256 der übergebenen Dateien stehen in `manifest.json`. In `thumbs/` liegen Vorschaubilder mit 480 px Breite.
-**Vorhanden:** a–t (20 von 26). Die übrigen Blätter folgen.
+**Vorhanden:** a–t, v–z (25 von 26). Es fehlt das u.
 
 ## Wofür diese Bilder gelten
 
@@ -21,6 +21,9 @@
   - **i:** „Auge/Innenraum (keins)“ ist kein Bauteil.
   - **l:** Die Grundform ist mit rechtwinkligem Fuß gezeichnet und liest sich wie ein großes L. Das neutrale kleine l ist ein einzelner Stamm (allenfalls mit Auslauf); die Form verwechselt l und L.
   - **o:** „Strichstärke (Loop)“ ist kein Bauteilname.
+  - **v, w:** Das v hat einen Doppelstrich-Header; „Mittelsteg (Verbindung)“ beim w ist kein übliches Bauteil, gemeint ist der mittlere Scheitel.
+  - **y:** „Schleife (Descender)“ – das gezeichnete y hat keine Schleife; englischer Begriff ohne Übersetzung. Kopfzeile „MASTER CONTROL PROMPT 04“ statt 01.
+  - **z:** „Drei Hauptzüge: oben – diagonal – unten“ ist eine Aussage zur Strichfolge.
   - **e:** „Auge“ ist beim e der übliche Begriff für den geschlossenen oberen Innenraum – hier richtig.
   - **alle:** Prozentwerte stehen wie allgemeine Regeln da; sie gelten nur für die gezeichnete Form. „Throw-up: schnell“ ist eine Aussage über die Arbeitsweise. Die Duktus-Hinweise beschreiben Bewegungen, die aus einem Bild nicht ablesbar sind.
   
