@@ -104,7 +104,29 @@ Wird der Writer im Alarm von einer Wache verfolgt, kann er fliehen. Dann wechsel
 - **Entkommen:** Ende des Fluchtwegs erreicht. Die Mission zählt mit Abzug (höchstens 1 Stern), die gemalten Arbeiten bleiben.
 - **Eingeholt:** Mission gescheitert.
 
-### 4.8 Missionsende
+### 4.8 Schwierigkeitsgrade
+
+Der Spieler wählt den Grad vor jeder Mission. Hauptunterschied ist der **Zeitdruck**; dazu kommen Wachen, Farbe und Fehlertoleranz. Die Karte und die Ziele bleiben gleich, damit eine Mission auf mehreren Graden wiederholt werden kann.
+
+| | Entspannt | Normal | Hart | Wholecar (freischaltbar) |
+|---|---|---|---|---|
+| **Spieluhr** (Nacht in echter Spielzeit) | ohne Morgengrauen | ca. 15 Min. | ca. 10 Min. | ca. 7 Min. |
+| **Malzeit** | 0,75 × | 1 × | 1,25 × | 1,5 × |
+| **Wachen: Sichtweite** | 0,8 × | 1 × | 1,2 × | 1,3 × |
+| **Wachen: Verdacht baut sich auf** | langsam | normal | schnell | sehr schnell |
+| **Wachen: Suche nach Alarm** | kurz | normal | lang | lang, und eine zusätzliche Wache |
+| **Dosen** | reichlich | knapp | sehr knapp | genau abgezählt |
+| **Flucht-Sequenz: Abstand zum Verfolger** | groß | mittel | klein | klein, mehr Hindernisse |
+| **Speichern** | jederzeit | an Speicherpunkten | an Speicherpunkten | nicht |
+| **Pause und Sichtkegel** | ja | ja | ja | ja |
+
+- **Entspannt** ist zum Kennenlernen und für alle, die nur malen wollen: ohne Morgengrauen als Zeitlimit.
+- **Wholecar** wird nach einer Mission auf „Hart“ freigeschaltet. Der Name ist nur ein Spielbegriff für die höchste Stufe, keine Bewertung realer Arbeiten.
+- Pause und Sichtkegel gibt es auf allen Graden (Zugänglichkeit, Grundsatz 5).
+- Alle Werte sind Startwerte und werden nach Recherche und Spieltest eingestellt. Technisch ist jeder Grad ein Satz Faktoren in den Missionsdaten.
+- Die Auswertung zeigt den Grad neben den Sternen; Sterne werden je Grad getrennt gezählt.
+
+### 4.9 Missionsende
 
 - **Erfolg:** Hauptziel erfüllt und Ausgang erreicht (oder entkommen, mit Abzug).
 - **Gescheitert:** in der Flucht eingeholt, eine tödliche Gefahrenzone betreten, oder das Morgengrauen ist da, ohne dass der Writer draußen ist.
@@ -122,6 +144,7 @@ Wird der Writer im Alarm von einer Wache verfolgt, kann er fliehen. Dann wechsel
 - **Drei Wachen:** zwei auf Patrouille (eine außen am Zaun, eine zwischen den Waggons), eine stationär am Häuschen mit schwenkender Lampe.
 - **Hauptziel:** ein Piece auf einer bestimmten Waggonseite, die im Halbschatten liegt.
 - **Nebenziele:** zwei Tags an markierten Stellen; ohne einen einzigen Alarm durchkommen.
+- **Schwierigkeitsgrade:** Entspannt, Normal und Hart spielbar; Wholecar ab Version M2.
 - **Zeitlimit:** Spieluhr von 01:00 bis 04:30 Uhr; das Verhältnis zur echten Zeit wird nach Recherche und Spieltest eingestellt (Startwert: etwa 15 Minuten echte Spielzeit).
 - **Planung vor dem Start:** Blackbook-Entwurf und Rucksack.
 - **Flucht-Sequenz:** ein Fluchtweg über die Brache.
@@ -174,9 +197,9 @@ Crew und Wechsel zwischen Writern, Ablenkung (z. B. etwas werfen), Klettern auf 
 | Stufe | Inhalt |
 |---|---|
 | M1 | „Depot Nord“ wie oben |
-| M2 | zweiter Writer mit eigener Fähigkeit (z. B. Schmiere: sieht weiter, warnt), Ablenkung, Kameras, Wechsel zwischen Figuren |
+| M2 | Grad „Wholecar“, zweiter Writer mit eigener Fähigkeit (z. B. Schmiere: sieht weiter, warnt), Ablenkung, Kameras, Wechsel zwischen Figuren |
 | M3 | drei Missionen an verschiedenen Orten, Ruf und Freischaltungen (Farben, Fonts, Ausrüstung) |
-| M4 | Kampagne, Blackbook-Vorbereitung (Entwürfe im Generator beschleunigen das Malen), Schwierigkeitsgrade |
+| M4 | Kampagne, eigener Buchstaben-Generator als Blackbook |
 
 ## 9. Owner-Entscheidungen vom 29.11.2026
 
@@ -187,7 +210,9 @@ Crew und Wechsel zwischen Writern, Ablenkung (z. B. etwas werfen), Klettern auf 
 
 **Grenze (Claude, 29.11.):** Reale Zugangswege zu Yards, U-Bahnhöfen und Abstellanlagen sowie Schlüssel und Werkzeuge für Bahnen, Tore und Türen werden nicht recherchiert und nicht nachgebildet (Grundsätze 2 und 6).
 
-**Noch offen:** genaue Zeitwerte; ob die Flucht-Sequenz auch bei Entdeckung ohne Verfolgung angeboten wird.
+5. **Schwierigkeitsgrade** mit unterschiedlichem Zeitdruck (4.8).
+
+**Noch offen:** genaue Zeitwerte je Grad; ob die Flucht-Sequenz auch bei Entdeckung ohne Verfolgung angeboten wird.
 
 ## 10. Recherche fürs Spiel (Claude, ergänzt durch ChatGPT)
 
