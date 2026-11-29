@@ -1,5 +1,13 @@
 # Changelog
 
+
+## 2026-11-29 — Game prototype 0.1: one night at the corner (Claude, D-019)
+
+- Owner decision D-019 after the plan `docs/GAME_PROTOTYPE_PLAN_01.md` (with attention meter).
+- `src/game/night.js`: pure night logic – six fictional walls with size and busyness, formats Tag/Throw-up/Piece with time, cans and attention costs, wall slots (one main area, 2–3 tags, pieces only on large walls), modes „Normale Nacht“ (22–5 Uhr, 20 Dosen) and „Bombing-Nacht“ (3 h, 14 Dosen, no pieces), end by morning, attention, paint, time or choice; points for quantity, visibility, spread and variety only.
+- `spiel/`: Three.js isometric scene with procedural wall textures (brick, roll door, concrete, container, wood, plaster), street lamps; wall list for keyboard/touch, click on walls in the scene; four font-generator proposals with the writer name; painting reveals the work on the wall texture (instant with reduced motion); morning view with photos and points; writer name and night history in localStorage with fallback.
+- Tests: `tests/game-night.test.js` (8); browser check `tools/game/check-game.mjs` plays a short night automatically. Deployed under `/spiel/` with link on the start page.
+
 ## 2026-11-29 — Academy lowercase sheets a–z stored and shown in the gallery (Claude)
 
 - Owner handed over all 26 lowercase study sheets (a–z; WebP 1536 × 1024, made with ChatGPT). Stored unchanged under `assets/design/reference/academy-lowercase/` with SHA-256 in `manifest.json` and 480 px thumbnails.

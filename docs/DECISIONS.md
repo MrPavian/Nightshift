@@ -102,3 +102,11 @@ D-015 — Blackbook Archive: generated data, complete German edition, versioned 
 
 **Plan:** `docs/FONT_GENERATOR_PLAN_01.md`.
 
+## D-019 — Game prototype 0.1 (owner decision 2026-11-29)
+
+**Decision:** Build a first playable scene under `/spiel/`: one night at a fictional isometric street corner with six walls; the player paints Tags, Throw-ups and Pieces from the font generator (D-018); time, paint and an abstract attention meter limit the night; a morning view documents the works. Bombing is a separate kind of night (short, tags and throw-ups only), not a format.
+
+**Why:** The owner wants to reach the actual game. `FINAL_ROADMAP_AND_WORK_ORDER_01.md` lists full game integration as a 1.0 non-goal; this prototype is an explicit owner exception and does not change editor, archive or academy.
+
+**Rules:** Fictional place, no real locations, brands or real writers' works. Attention is an abstract mechanic, not a how-to. Points count quantity, variety and visibility, never style or quality. Plan: `docs/GAME_PROTOTYPE_PLAN_01.md`.
+
