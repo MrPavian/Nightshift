@@ -161,7 +161,7 @@ function frame(now) {
     if (S.phase === 'flucht') startEscape();
     else if (S.phase === 'ende') showResult();
   } else if (S && S.phase === 'flucht' && !escape) startEscape();
-  else if (S && world) world.update(S, { cones });
+  else if (S && world && $('result').hidden) world.update(S, { cones }); // no 3D rendering behind the result sheet
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
   if (!S || S.phase === 'mission' || escape) publish();
   requestAnimationFrame(frame);
