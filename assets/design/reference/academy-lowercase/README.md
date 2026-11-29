@@ -2,7 +2,7 @@
 
 **Status:** Lernblätter Version 1 (Entwurf), vom Owner übergeben am 29.11.2026. Nicht inhaltlich geprüft, nicht druckfreigegeben.
 **Herkunft:** vom Owner (MrPavian) mit ChatGPT entwickelt; im Chat übergeben als WebP, 1536 × 1024. Die Dateien liegen unverändert hier, die SHA-256 der übergebenen Dateien stehen in `manifest.json`. In `thumbs/` liegen Vorschaubilder mit 480 px Breite.
-**Vorhanden:** a–t, v–z (25 von 26). Es fehlt das u.
+**Vorhanden:** a–z (26 von 26).
 
 ## Wofür diese Bilder gelten
 

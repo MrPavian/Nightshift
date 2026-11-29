@@ -1,12 +1,9 @@
 # Changelog
 
+## 2026-11-29 — Academy lowercase sheets a–z stored (Claude)
 
-
-
-## 2026-11-29 — Academy lowercase sheets a–t and v–z stored (Claude)
-
-- Owner handed over 25 lowercase study sheets (a–t, v–z; u still missing; WebP 1536 × 1024, made with ChatGPT). Stored unchanged under `assets/design/reference/academy-lowercase/` with SHA-256 in `manifest.json` and 480 px thumbnails.
-- `README.md` states status (version 1, draft, not reviewed) and first observations (e.g. „Oberlänge“ on the a, „Auge“ for the counter of a/b/d, universal-looking percentages, stroke-order claims). No full correction list yet; not added to the gallery.
+- Owner handed over all 26 lowercase study sheets (a–z; WebP 1536 × 1024, made with ChatGPT). Stored unchanged under `assets/design/reference/academy-lowercase/` with SHA-256 in `manifest.json` and 480 px thumbnails.
+- `README.md` states status (version 1, draft, not reviewed) and first observations (e.g. „Oberlänge“ on the a, „Auge“ for the counter of a/b/d, universal-looking percentages, stroke-order claims; the l is drawn like a capital L). No full correction list yet; not added to the gallery.
 
 ## 2026-11-20 — Archive: no stale app after a deploy; prominent original-image link (Claude)
 
