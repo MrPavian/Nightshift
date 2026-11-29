@@ -2,6 +2,16 @@
 
 
 
+
+## 2026-11-29 — Font generator 0.1 for game artworks (Claude, D-018)
+
+- Owner decision D-018: render Tags, Throw-ups, Pieces and Bombings from licensed graffiti fonts for the game, alongside the own generator. Plan: `docs/FONT_GENERATOR_PLAN_01.md`.
+- Fonts (unmodified, SHA-256 pinned, licence text alongside): Sedgwick Ave, Sedgwick Ave Display, Rubik Bubbles, Bungee (SIL OFL 1.1), Permanent Marker (Apache 2.0); `assets/fonts/graffiti/`.
+- `src/fontgen/ttf.js`: own minimal TrueType reader (cmap 4/12, glyf incl. composites, hmtx); no new dependency, fonts are read directly instead of converted.
+- `src/fontgen/generate.js`: layout (spacing, slant, baseline flat/wave/jump/arc, rotation jitter) and four formats: Tag (one colour, optional underline), Throw-up (fill, merged outline, optional drop shadow), Piece (gradient, outline, 3D block, highlight edge, cloud, sparkles), Bombing (wall with 1–2 throw-ups and 3–5 tags). Four deterministic proposals per seed; game export `nightshift.game-artwork.v1` with fonts and licences.
+- Page `generator/` (German UI, archive tokens, state in URL hash, SVG/PNG/JSON download); deployed to Pages with link on the start page.
+- Tests: `tests/fontgen.test.js` (8); browser check `tools/fontgen/check-generator.mjs` in `test:browser`.
+
 ## 2026-11-20 — Archive: no stale app after a deploy; prominent original-image link (Claude)
 
 - After the Gate 3 deploy the owner still saw the old archive („Diesen Eintrag gibt es nicht“ on the new routes). The service worker fetched network-first, but through the browser's HTTP cache, which GitHub Pages allows to keep files for 10 minutes.

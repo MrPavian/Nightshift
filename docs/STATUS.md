@@ -13,6 +13,7 @@
 | **C02 Alphabet:** 26 ausgearbeitete Großbuchstaben-Master | implementiert, getestet; Prüfstand rendert 26/26 | Claude | Owner-Sichtung der Formen | Owner: Design-Freigabe |
 | **C03 Stil-Resolver:** Bubble, Straight, Blockbuster; Wildstyle nur als Studie | implementiert, unkalibriert | Claude | in C04 weiterführen | Owner: Optik |
 | **Creator 0.1/0.2** (D-016, D-017): Wort → Brief → 4 Vorschläge → Export, Graffiti-Engine auf Skeletten | implementiert, unter `/creator/` | Claude | Skelette ↔ Master verknüpfen (mit C04/C05) | Owner: Optik |
+| **Font-Generator** (D-018): Tags, Throw-ups, Pieces, Bombings aus lizenzierten Fonts fürs Spiel | erste Version unter `/generator/`: 5 Fonts (OFL/Apache, unverändert, Hash geprüft), 4 Formate × 4 Vorschläge, Export SVG/PNG/Spiel-JSON | Claude | Owner-Sichtung; Spiel-Anbindung; weitere Fonts nach Lizenzprüfung | Owner: Optik |
 | **C04 Beziehungen & Vier-Konzept-Generierung** | nicht begonnen (nur Spezifikation) | Claude | starten | – |
 | **C05 Bearbeiten, Speichern, Export** | nicht begonnen | Claude | nach C04 | – |
 | **C08 Creator-first Studio** | nicht begonnen; Creator 0.1/0.2 ist Vorstufe und wird ersetzt | Claude | nach C05 | – |
@@ -49,7 +50,7 @@ Eine grüne CI ist keine gestalterische oder inhaltliche Abnahme.
 
 ```bash
 npm ci
-npm test                 # Unit- und Abnahmetests (232 am 20.11., nach Gate 3)
+npm test                 # Unit- und Abnahmetests (240 am 29.11., mit Font-Generator)
 npm run test:browser     # Prüfstand, Editor, Creator, Archiv, Academy (CHROME=<pfad> setzen)
 npm run perf:editor      # Editor-Antwortzeiten
 ```
