@@ -26,7 +26,8 @@ async function loadFonts() {
 const proposalsFor = (name, format, seed) => generateProposals({ text: name, format }, fonts, seed).filter((p) => !p.error);
 
 // ---------- planning ----------
-const plan = { difficulty: store.get('nightshift.mission.difficulty', 'normal'), name: store.get('nightshift.game.writer', 'Nightshift'), ladder: false, draftSeed: 1, drafts: [], draft: null };
+const defaultQuality = Q.has('niedrig') || (Q.has('selftest') && !Q.has('hoch')) ? 'niedrig' : Q.has('hoch') ? 'hoch' : store.get('nightshift.mission.quality', matchMedia('(max-width: 700px)').matches ? 'niedrig' : 'hoch');
+const plan = { quality: defaultQuality, difficulty: store.get('nightshift.mission.difficulty', 'normal'), name: store.get('nightshift.game.writer', 'Nightshift'), ladder: false, draftSeed: 1, drafts: [], draft: null };
 function renderPlan() {
   $('briefing').textContent = M.briefing;
   $('name').value = plan.name;
@@ -34,6 +35,7 @@ function renderPlan() {
   const D = DIFFICULTY[plan.difficulty];
   $('diff-text').textContent = `${D.realSeconds ? `Morgengrauen nach etwa ${Math.round(D.realSeconds / 60)} Minuten` : 'Kein Morgengrauen'} · Malzeit ×${D.paint} · Wachen sehen ×${D.sight} · ${D.cans} Dosen · Speichern ${D.save === 'jederzeit' ? 'jederzeit' : 'nur in Verstecken'}.`;
   $('ladder').checked = plan.ladder;
+  $('quality').value = plan.quality;
   renderDrafts();
 }
 function renderDrafts() {
@@ -57,7 +59,8 @@ async function startMission({ restoreFrom = null } = {}) {
   S = restoreFrom ? restore(M, restoreFrom.state) : createGame(M, { difficulty: plan.difficulty, seed: 1, loadout: { leiter: plan.ladder, draft: plan.draft != null ? 'piece' : null } });
   for (const k of Object.keys(arts)) delete arts[k];
   if (restoreFrom) Object.assign(arts, restoreFrom.arts ?? {});
-  if (!world) { world = createWorld($('view'), M, S, { quality: Q.has('niedrig') ? 'niedrig' : 'hoch' }); bindView(); }
+  if (world && world.quality !== plan.quality) { world.dispose(); world = null; }
+  if (!world) { world = createWorld($('view'), M, S, { quality: plan.quality }); bindView(); }
   for (const [spot, a] of Object.entries(arts)) await world.setArt(spot, a.svg);
   $('plan').hidden = true; $('result').hidden = true; $('hud').hidden = false; $('controls').hidden = false; $('objectives').hidden = false;
   paused = false; $('paused').hidden = true;
@@ -169,7 +172,9 @@ function frame(now) {
 }
 
 // ---------- input ----------
+let viewBound = false;
 function bindView() {
+  if (viewBound) return; viewBound = true;
   const el = $('view');
   let down = null, lastTap = 0;
   el.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, moved: false }; el.setPointerCapture(e.pointerId); });
@@ -196,6 +201,12 @@ addEventListener('keydown', (e) => {
   }
   if (!S || S.phase !== 'mission' || painting) { if (e.key === 'Escape' && painting) closePaint(); return; }
   if (e.key === ' ') { e.preventDefault(); paused = !paused; $('paused').hidden = !paused; return; }
+  // camera works while paused, too
+  if (e.key.toLowerCase() === 'z') { world.rotate(-1); return; }
+  if (e.key.toLowerCase() === 'x') { world.rotate(1); return; }
+  if (e.key === '+') { world.zoom(1.15); return; }
+  if (e.key === '-') { world.zoom(0.87); return; }
+  if (e.key.toLowerCase() === 'v') { toggleCones(); return; }
   if (paused) return;
   const k = keys[e.key] ?? keys[e.key.toLowerCase()];
   if (k) {
@@ -242,6 +253,7 @@ document.addEventListener('click', (e) => {
 });
 $('name').addEventListener('change', () => { plan.name = $('name').value; plan.draft = null; renderDrafts(); });
 $('ladder').addEventListener('change', () => { plan.ladder = $('ladder').checked; });
+$('quality').addEventListener('change', () => { plan.quality = $('quality').value; store.set('nightshift.mission.quality', plan.quality); });
 
 // ---------- browser check (?selftest&auto): plays the quiet route from the tests at high speed ----------
 async function autoplay() {

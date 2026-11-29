@@ -199,7 +199,7 @@ Crew und Wechsel zwischen Writern, Ablenkung (z. B. etwas werfen), Klettern auf 
 
 | Stufe | Inhalt |
 |---|---|
-| M1 | „Depot Nord“ wie oben – umgesetzt (Version 0.1), Grad „Wholecar“ folgt mit M2 |
+| M1 | „Depot Nord“ wie oben – umgesetzt (Version 0.1), Grafik-Durchgang 1 (Figuren, Waggons, Licht, Gelände, Flucht-Umgebung); Grad „Wholecar“ folgt mit M2 |
 | M2 | Grad „Wholecar“, zweiter Writer mit eigener Fähigkeit (z. B. Schmiere: sieht weiter, warnt), Ablenkung, Kameras, Wechsel zwischen Figuren |
 | M3 | drei Missionen an verschiedenen Orten, Ruf und Freischaltungen (Farben, Fonts, Ausrüstung) |
 | M4 | Kampagne, eigener Buchstaben-Generator als Blackbook |
