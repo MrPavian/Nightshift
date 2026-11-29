@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DEPOT_NORD as M } from '../src/game/stealth/missions/depot-nord.js';
 import { buildGrid, typeAt, lightAt, clearSight, walkable } from '../src/game/stealth/grid.js';
 import { findPath } from '../src/game/stealth/path.js';
-import { createGame, step, command, canPaint, sees, objectivesStatus, stars, save, restore, phaseOf, paintSeconds, resolveEscape, DIFFICULTY } from '../src/game/stealth/sim.js';
+import { createGame, step, command, canPaint, sees, perceive, beamDir, viewCone, objectivesStatus, stars, save, restore, phaseOf, paintSeconds, resolveEscape, DIFFICULTY } from '../src/game/stealth/sim.js';
 import { createEscape, escapeStep, escapeCommand, autopilot, OBSTACLES } from '../src/game/stealth/escape.js';
 
 const run = (s, sec, pred = () => false) => { for (let i = 0; i < sec * 20 && s.phase === 'mission' && !pred(); i++) step(s, M); return s; };
@@ -51,12 +51,40 @@ test('sight: cone, range, light, line of sight and hiding', () => {
   assert.equal(sees(s, G, 10.5, 15.5), false, 'through a wagon');
   Object.assign(G, { x: 15.5, y: 10.5, facing: 0 });
   assert.equal(sees(s, G, 23.5, 10.5), true, 'far, but in the floodlight');
-  Object.assign(G, { x: 2.5, y: 4.5, facing: 0 });
-  assert.equal(sees(s, G, 9.5, 4.5), false, 'same distance in the dark is too far');
+  Object.assign(G, { x: 2.5, y: 4.5, facing: 0, stationary: true });
+  const off = { x: 2.5 + 7 * Math.cos(0.5), y: 4.5 + 7 * Math.sin(0.5) }; // 7 m away, 29° off the torch axis
+  assert.equal(sees(s, G, off.x, off.y), false, 'in the dark and outside the torch beam: too far');
   s.writer.hidden = true;
-  Object.assign(G, { x: 10.5, y: 10.5, facing: 0 });
+  Object.assign(G, { x: 10.5, y: 10.5, facing: 0, stationary: false });
   assert.equal(sees(s, G, 14.5, 10.5), false, 'hidden writers are not seen');
   assert.equal(sees(s, G, 14.5, 10.5, undefined, true), true, 'objects (fresh paint) are');
+});
+
+test('torch beam: narrow and long, lights the writer even in the dark, raises suspicion faster, reveals fresh paint', () => {
+  const s = createGame(M, { difficulty: 'normal' });
+  const G = guard(s, 'gleise');
+  Object.assign(G, { x: 2.5, y: 4.5, facing: 0, stationary: true, state: 'ruhig' });
+  assert.equal(beamDir(s, G), 0);
+  const p = perceive(s, G, 11.5, 4.5); // 9 m straight ahead in the dark
+  assert.deepEqual(p, { seen: true, beam: true });
+  assert.equal(perceive(s, G, 14.5, 4.5).seen, false, 'beyond the beam range');
+  const c = viewCone(s, G);
+  assert.ok(c.beam.range > c.range * 0.7 && c.beam.half < c.half / 2, 'beam is long and narrow');
+  // suspicion grows faster in the beam than in the plain cone at the same distance
+  const t1 = createGame(M, { difficulty: 'normal' }), t2 = createGame(M, { difficulty: 'normal' });
+  for (const [t, ang] of [[t1, 0], [t2, 0.55]]) {
+    for (const g of t.guards) Object.assign(g, { x: 45.5, y: 30.5, route: [{ x: 45.5, y: 30.5 }], stationary: true, sweep: null, path: null });
+    const g = guard(t, 'gleise'); Object.assign(g, { x: 19.5, y: 10.5, facing: ang });
+    Object.assign(t.writer, { x: 23.5, y: 10.5 });
+    for (let i = 0; i < 4; i++) step(t, M);
+  }
+  assert.ok(guard(t1, 'gleise').suspicion > guard(t2, 'gleise').suspicion * 1.5, 'beam > cone');
+  // patrolling guards swing the torch, searching guards sweep it wider
+  const q = createGame(M, { difficulty: 'normal' }); const g = guard(q, 'gleise');
+  const dirs = []; for (let i = 0; i < 80; i++) { q.t = i * 0.1; dirs.push(beamDir(q, g) - g.facing); }
+  assert.ok(Math.max(...dirs) > 0.1 && Math.min(...dirs) < -0.1);
+  g.state = 'misstrauisch'; const wide = []; for (let i = 0; i < 80; i++) { q.t = i * 0.1; wide.push(beamDir(q, g) - g.facing); }
+  assert.ok(Math.max(...wide) > Math.max(...dirs));
 });
 
 test('guards patrol, notice noise, become suspicious, raise the alarm and catch after a moment to react', () => {
@@ -151,29 +179,37 @@ test('the key is picked up in the wasteland and opens the gate', () => {
 });
 
 test('a quiet, well-timed run succeeds with stars for objectives only; quick save restores the exact state', () => {
-  const s = createGame(M, { difficulty: 'normal', seed: 1, loadout: { leiter: true, draft: 'piece' } });
-  command(s, M, { type: 'mode', mode: 'gehen' });
-  command(s, M, { type: 'moveTo', x: 27.5, y: 28.5 }); run(s, 60, () => !s.writer.path);
-  command(s, M, { type: 'mode', mode: 'schleichen' });
-  run(s, 300, () => guard(s, 'gleise').wp === 5 && guard(s, 'zaun').x > 38);
+  // wait on the street, slip in through the dark gap, paint in rounds and hide in the dark corner while guards pass
+  const s = createGame(M, { difficulty: 'normal', seed: 1, loadout: { draft: 'piece' } });
+  const go = (t, x, y, mode = 'schleichen') => { command(t, M, { type: 'mode', mode }); command(t, M, { type: 'moveTo', x, y }); run(t, 120, () => !t.writer.path); };
+  const danger = (t) => Math.abs(guard(t, 'zaun').x - 30.5) < 11 || (guard(t, 'gleise').y > 19 && Math.abs(guard(t, 'gleise').x - 30.5) < 11);
+  go(s, 46.5, 30.5, 'gehen');
+  run(s, 400, () => guard(s, 'zaun').x < 24 && guard(s, 'zaun').wp === 0 && guard(s, 'gleise').wp === 5 && guard(s, 'gleise').x < 30);
+  go(s, 34.5, 19.5, 'gehen');
+  run(s, 0.2); assert.equal(s.writer.hidden, true, 'the dark corner hides');
   const snap = save(s);
-  command(s, M, { type: 'moveTo', x: 30.5, y: 19.5 }); run(s, 60, () => !s.writer.path);
-  assert.equal(command(s, M, { type: 'paint', spot: 'p1', format: 'piece' }).ok, true);
-  run(s, 60, () => s.spots.p1.done);
+  for (let k = 0; k < 20 && !s.spots.p1.done && s.phase === 'mission'; k++) {
+    run(s, 200, () => !danger(s));
+    go(s, 30.5, 19.5);
+    assert.equal(command(s, M, { type: 'paint', spot: 'p1', format: 'piece' }).ok, true);
+    run(s, 60, () => s.spots.p1.done || danger(s));
+    command(s, M, { type: 'stopPaint' });
+    if (!s.spots.p1.done) go(s, 34.5, 19.5);
+  }
   assert.equal(s.spots.p1.done, true);
+  assert.equal(s.alarms, 0);
   // restore: same moves → same state
   const r = restore(M, snap);
-  command(r, M, { type: 'moveTo', x: 30.5, y: 19.5 }); run(r, 60, () => !r.writer.path);
-  command(r, M, { type: 'paint', spot: 'p1', format: 'piece' });
-  run(r, 60, () => r.spots.p1.done);
-  assert.deepEqual(save(r).writer, save(s).writer);
-  assert.equal(r.t.toFixed(2), s.t.toFixed(2));
+  run(r, 200, () => !danger(r)); go(r, 30.5, 19.5);
+  const r0 = restore(M, snap);
+  run(r0, 200, () => !danger(r0)); go(r0, 30.5, 19.5);
+  assert.deepEqual(save(r).writer, save(r0).writer);
+  assert.equal(r.t.toFixed(2), r0.t.toFixed(2));
   // retreat
-  run(s, 120, () => guard(s, 'zaun').x > 38);
-  command(s, M, { type: 'mode', mode: 'rennen' });
-  command(s, M, { type: 'moveTo', x: 0.5, y: 30.5 }); run(s, 120);
+  go(s, 34.5, 19.5); run(s, 200, () => guard(s, 'zaun').x < 22 && guard(s, 'zaun').wp === 0);
+  go(s, 46.5, 30.5, 'gehen'); go(s, 0.5, 30.5, 'gehen'); run(s, 60);
   assert.equal(s.result, 'erfolg');
-  assert.ok(stars(s, M) >= 1 && stars(s, M) <= 3);
+  assert.equal(stars(s, M), 2, 'main objective and no alarm; the tags are missing');
 });
 
 test('escape: deterministic, obstacles need the right action, forgiving on relaxed, strict on hard', () => {

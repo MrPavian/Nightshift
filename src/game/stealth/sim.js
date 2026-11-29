@@ -25,7 +25,8 @@ export const FORMATS = {
   piece: { label: 'Piece', seconds: 35, cans: 7, noise: 2.4, sizes: ['gross'] },
 };
 
-const GUARD = { walk: 1.5, chase: 3.9, range: 8, near: 3, half: (40 * Math.PI) / 180, lampRange: 2.5, catch: 0.75, look: 3, react: 1.2 }; // react: seconds after the alarm before a guard can catch – time to flee
+const GUARD = { walk: 1.5, chase: 3.9, range: 8, near: 3, half: (40 * Math.PI) / 180, lampRange: 2.5, catch: 0.75, look: 3, react: 1.2,
+  beamHalf: (12.5 * Math.PI) / 180, beamRange: 10, beamBoost: 2.5 }; // torch: narrow, long beam that lights what it hits // react: seconds after the alarm before a guard can catch – time to flee
 
 export function createGame(mission, { difficulty = 'normal', seed = 1, loadout = {} } = {}) {
   const D = DIFFICULTY[difficulty];
@@ -153,11 +154,14 @@ function guardStep(state, mission, G, D) {
   // facing for stationary sweepers
   if (G.stationary && G.sweep && G.state === 'ruhig') G.facing = G.sweep.center + Math.sin((state.t / G.sweep.period) * Math.PI * 2) * G.sweep.amp;
 
-  // perception: sight
-  const seen = sees(state, G, W.x, W.y, D);
+  // perception: sight (view cone, plus the torch beam, which lights the writer fully even in the dark)
+  const P = perceive(state, G, W.x, W.y, D);
+  const seen = P.seen;
+  G.beamOnWriter = P.beam;
   if (seen) {
     const near = Math.hypot(W.x - G.x, W.y - G.y) <= GUARD.near;
-    G.suspicion = Math.min(1, G.suspicion + W.visible * (near ? 3 : 0.9) * D.suspicion * DT * 2);
+    const vis = P.beam ? (W.moving ? MODES[W.mode].vis : 0.35) * (W.painting ? 1.3 : 1) : W.visible;
+    G.suspicion = Math.min(1, G.suspicion + vis * (near ? 3 : 0.9) * (P.beam ? GUARD.beamBoost : 1) * D.suspicion * DT * 2);
     if (G.suspicion > 0.02) { G.target = { x: W.x, y: W.y }; }
     G.lostFor = 0;
   } else {
@@ -172,8 +176,9 @@ function guardStep(state, mission, G, D) {
   // perception: fresh paint in view
   if (G.state === 'ruhig') for (const s of mission.spots) {
     const S = state.spots[s.id];
-    if (S.progress > 0 && !G.seenSpots.includes(s.id) && sees(state, G, s.face.x + 0.5, s.face.y + 0.5, D, true)) {
-      G.seenSpots.push(s.id); G.suspicion = Math.max(G.suspicion, 0.45); G.target = { x: s.x + 0.5, y: s.y + 0.5 };
+    const PS = S.progress > 0 && !G.seenSpots.includes(s.id) ? perceive(state, G, s.face.x + 0.5, s.face.y + 0.5, D, true) : null;
+    if (PS?.seen) {
+      G.seenSpots.push(s.id); G.suspicion = Math.max(G.suspicion, PS.beam ? 0.6 : 0.45); G.target = { x: s.x + 0.5, y: s.y + 0.5 };
       state.events.push({ t: state.t, type: 'farbe-gesehen', guard: G.id, spot: s.id });
     }
   }
@@ -213,23 +218,38 @@ function move(G, speed) {
   if (d <= v) { G.x = tgt.x; G.y = tgt.y; G.path.shift(); } else { G.x += (dx / d) * v; G.y += (dy / d) * v; }
 }
 
-/** Does guard G see the point (x, y)? Uses cone, range (longer in light), lamp and line of sight. */
-export function sees(state, G, x, y, D = DIFFICULTY[state.difficulty], isObject = false) {
-  const g = state._grid, dx = x - G.x, dy = y - G.y, d = Math.hypot(dx, dy);
-  if (d < 0.5) return true;
-  let a = Math.atan2(dy, dx) - G.facing; a = Math.atan2(Math.sin(a), Math.cos(a));
-  if (Math.abs(a) > GUARD.half) return false;
-  const light = lightAt(g, x, y);
-  const range = GUARD.range * D.sight * (0.45 + 0.75 * light) + (G.lamp ? GUARD.lampRange : 0);
-  if (d > range) return false;
-  if (!isObject && state.writer.hidden) return false;
-  return clearSight(g, G.x, G.y, x, y);
+/** Direction of a guard's torch beam: swings a little while patrolling, sweeps wider while searching. */
+export function beamDir(state, G) {
+  const ph = (G.id.length * 1.7) % 6.28;
+  if (G.state === 'misstrauisch') return G.facing + Math.sin(state.t * 2.2 + ph) * 0.45;
+  if (G.state === 'ruhig' && !G.stationary) return G.facing + Math.sin(state.t * 0.9 + ph) * 0.15;
+  return G.facing;
 }
 
-/** Cone geometry for display (same numbers as the rule). */
+/**
+ * What does guard G perceive at (x, y)? seen: inside the view cone (range grows with light) or inside the torch beam;
+ * beam: inside the torch beam, which lights the point fully. Hidden writers are never seen; objects (fresh paint) are.
+ */
+export function perceive(state, G, x, y, D = DIFFICULTY[state.difficulty], isObject = false) {
+  const g = state._grid, dx = x - G.x, dy = y - G.y, d = Math.hypot(dx, dy);
+  if (d < 0.5) return { seen: true, beam: false };
+  if (!isObject && state.writer.hidden) return { seen: false, beam: false };
+  const ang = Math.atan2(dy, dx), off = (dir) => Math.abs(Math.atan2(Math.sin(ang - dir), Math.cos(ang - dir)));
+  const inBeam = off(beamDir(state, G)) <= GUARD.beamHalf && d <= GUARD.beamRange * D.sight;
+  const light = lightAt(g, x, y);
+  const inCone = off(G.facing) <= GUARD.half && d <= GUARD.range * D.sight * (0.45 + 0.75 * light) + (G.lamp ? GUARD.lampRange : 0);
+  if (!inBeam && !inCone) return { seen: false, beam: false };
+  if (!clearSight(g, G.x, G.y, x, y)) return { seen: false, beam: false };
+  return { seen: true, beam: inBeam };
+}
+/** Does guard G see the point (x, y)? */
+export const sees = (state, G, x, y, D, isObject = false) => perceive(state, G, x, y, D, isObject).seen;
+
+/** Cone and beam geometry for display (same numbers as the rule). */
 export function viewCone(state, G) {
   const D = DIFFICULTY[state.difficulty];
-  return { x: G.x, y: G.y, facing: G.facing, half: GUARD.half, near: GUARD.near, range: GUARD.range * D.sight * 1.2 + (G.lamp ? GUARD.lampRange : 0) };
+  return { x: G.x, y: G.y, facing: G.facing, half: GUARD.half, near: GUARD.near, range: GUARD.range * D.sight * 1.2 + (G.lamp ? GUARD.lampRange : 0),
+    beam: { dir: beamDir(state, G), half: GUARD.beamHalf, range: GUARD.beamRange * D.sight } };
 }
 
 export function objectivesStatus(state, mission) {
