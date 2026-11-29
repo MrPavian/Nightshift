@@ -1,0 +1,262 @@
+{
+  "a": {
+    "file": "a.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "bdd174bdc25cb6f5075bbb78c3a486f41e3aa8519c78495dc7d1eb2033a1fa93",
+    "receivedAs": "chat upload 1.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "b": {
+    "file": "b.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "1f3a5de05af1928254db944c2fdb3d30aeb95a4a5a6b13fbd78fed32300b2eb9",
+    "receivedAs": "chat upload 2.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "c": {
+    "file": "c.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "22c8962bed30813d5bd23313da55225a8f7a98937abe4340b9c8ce6506863418",
+    "receivedAs": "chat upload 4.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "d": {
+    "file": "d.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "8333e877fa7f8f967bc1ce176dc7c98e88f6255f36f747378bb796b99bea558a",
+    "receivedAs": "chat upload 3.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "e": {
+    "file": "e.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "074b979e8a05c18d256d7196b380fa4e9a8ddff0521bfec40fb541234792fd78",
+    "receivedAs": "chat upload 5.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "f": {
+    "file": "f.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "ad920fa71d51ae5caf061c79f15d87281ead54c8c500fb10fe672b9ffff5d5a4",
+    "receivedAs": "chat upload 11.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "g": {
+    "file": "g.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "9592d932daf4b353126fd5f6e4fc700bca95873b038f4a65af91e75dc48468f1",
+    "receivedAs": "chat upload 12.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "h": {
+    "file": "h.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "7ff80def9d0476f0e7df45ecd592adad7edd640c1a40352b4f1b17f4d3292bfa",
+    "receivedAs": "chat upload 13.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "i": {
+    "file": "i.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "359dc07e2ae8e896f9569f4bb4b53a953a0b57ec3a2488b4c05aa1871b1e38a6",
+    "receivedAs": "chat upload 14.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "j": {
+    "file": "j.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "45955dcbae1a264eafac98b0fe6b64e36c29524354ee319a9596fdf6cb9a7368",
+    "receivedAs": "chat upload 15.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "k": {
+    "file": "k.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "ee68946c29c9a6dbbb9955393f75d5e1b1973ffd4d7a50e2e3357a6697fa051e",
+    "receivedAs": "chat upload 16.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "l": {
+    "file": "l.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "53f529b9321be53490a9c47875a5bed47e521e10e23ed77605c0f7f8e116a532",
+    "receivedAs": "chat upload 17.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "m": {
+    "file": "m.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "ec35a4162e942c60e884beb60be815eaf27511d94c3468640227ca2d8c78de72",
+    "receivedAs": "chat upload 19.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "n": {
+    "file": "n.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "6085d8077ca408ad1eff20dc089b19a00901e308ab6cdc67dbfcd9ae566059d0",
+    "receivedAs": "chat upload 18.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "o": {
+    "file": "o.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "e5fc871fd60b976248468c435ffd5a6def9a3ad73f50ffe9da83dbb4d5006e1b",
+    "receivedAs": "chat upload 20.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "p": {
+    "file": "p.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "7d3c80185fed3a852027056fe17254ab590a1b9406c0bb24936d3a4cefbcd4ff",
+    "receivedAs": "chat upload 6.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "q": {
+    "file": "q.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "bb24b1bde6238cdd77f414dba2351ee5a38912c3759f7864330012b13d88805c",
+    "receivedAs": "chat upload 7.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "r": {
+    "file": "r.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "770fe2e81d80dcf9dba131260e219023d2106717d9e17e41b92c90bd5add6086",
+    "receivedAs": "chat upload 8.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "s": {
+    "file": "s.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "522821ee6a32622c6012e63dd6f74c7fc34069d403cea6432cc5366108857ad8",
+    "receivedAs": "chat upload 9.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "t": {
+    "file": "t.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "02bc983415068e3e1e15f9c6df5d6d8b1c78dbd3ed091dbd7082cd264bba9405",
+    "receivedAs": "chat upload 10.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "u": {
+    "file": "u.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "0f78779bd4caffa19a33f2bfdca01226fe492563c98ced145b8c46c409d89946",
+    "receivedAs": "chat upload 35.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "v": {
+    "file": "v.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "0e18aed2bb7efd8141115e37d1b83c87ed58fdb95700f900f766e5fb754c930f",
+    "receivedAs": "chat upload 26.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "w": {
+    "file": "w.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "930936c1507359b6af7a07ceaa821a1236d1d58bf20eb77b7afe136445ca8412",
+    "receivedAs": "chat upload 28.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "x": {
+    "file": "x.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "b328ac9a121c2ebf39240d4964f51f908c7b07d80a5e6c244aa2acd8411a48bf",
+    "receivedAs": "chat upload 27.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "y": {
+    "file": "y.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "8aa5a9011c2e7e361becb2fbbf3466e7d045a534c52f7df15a683198bccbce2e",
+    "receivedAs": "chat upload 30.webp",
+    "receivedOn": "2026-11-29"
+  },
+  "z": {
+    "file": "z.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "receivedWebpSha256": "b2af4c5619b724a622f62a8111e8e06d515cffde3631302e2d0315c7bb3a9310",
+    "receivedAs": "chat upload 29.webp",
+    "receivedOn": "2026-11-29"
+  }
+}

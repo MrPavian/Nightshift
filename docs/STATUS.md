@@ -1,6 +1,6 @@
 # NIGHTSHIFT — Aktueller Stand
 
-**Stand:** 20. November 2026, nach Gate 3 der Vergleichsbibliothek (#45) und dem Offline-Cache-Fix des Archivs
+**Stand:** 29. November 2026, Kleinbuchstaben-Blätter a–z in der Academy-Galerie und Font-Generator 0.1 (D-018)
 **Zweck:** die *eine* Stelle, an der der aktuelle Projektstand steht. Gilt für ChatGPT, Claude und den Owner gleichermaßen.
 
 > **Regel:** Wer etwas nach `main` bringt, aktualisiert diese Datei im selben Pull Request: Zeile in der Tabelle anpassen, offene Entscheidungen nachziehen, Datum oben ändern. Historie gehört ins [CHANGELOG](CHANGELOG.md), Entscheidungen ins [DECISIONS](DECISIONS.md), nicht hierher.
@@ -21,7 +21,7 @@
 | **C06 Blackbook-Archiv:** deutsche Erstausgabe, Editor-Brücke 1.1.0 | implementiert, unter `/archive/`; gegen Styleguide überarbeitet und mit Entwürfen 01–06 und der Claim/Source-Matrix zusammengeführt | Claude (Code), ChatGPT (Inhalte) | Owner-Sichtung | Owner: Inhalt & Optik |
 | **Academy A-Studie** (`letter-study_A_01.svg`, generiert) | implementiert, Layout-QA 0 Probleme | Claude | Owner-Freigabe; B–Z erst danach | Owner: Freigabe A |
 | **Academy Großbuchstaben A–Z** (Referenzblätter v1, Entwurf) | Galerie unter `/academy/`, Heft-PDF, 72 Korrekturen | Claude | Korrekturliste menschlich prüfen | Owner |
-| **Academy Kleinbuchstaben a–z & Ziffern 0–9** | Inhaltspaket v1 (Entwurf) in `main`: `data/academy/lowercase-numerals.v1.json`, 36 Zeichen, je 5 Strukturvarianten, 3 Graffiti-Richtungen und Lernaufgaben; noch keine SVG-Blätter | ChatGPT | Inhalt in 2 Proof-Blättern (a und 0) visuell validieren, danach restliche 34 Blätter erzeugen und QA | Owner: spätere Sichtung |
+| **Academy Kleinbuchstaben a–z & Ziffern 0–9** | Inhaltspaket v1 (Entwurf) in `main`: `data/academy/lowercase-numerals.v1.json`, 36 Zeichen. **Lernblätter v1 (Entwurf):** a–z vom Owner übergeben und unter `assets/design/reference/academy-lowercase/` abgelegt (26 von 26) und in der Galerie `/academy/` (Owner-Entscheidung 29.11.); erste Durchsicht mit Hinweisen in `data/academy/lowercase-reference.v1.json`, keine vollständige Prüfung; das l mit Fuß ist gewollt | ChatGPT (Blätter, Inhalt), Claude (Ablage) | Ziffern 0–9; vollständige Korrekturliste a–z | Owner: Sichtung |
 | **Style Reference Library** (`docs/lettering/style-library/`) | vollständige Sammlung: 12 Familien / 38 dokumentierte Templates, Katalog + JSON-Registry; alle Templates `documented-draft`. Resolver 1.1: Neutral, Straight, Bubble, Block-fit, Bounce; Wildstyle-Interlocking blockiert durch C04. **Phase A-01** (eingefroren): Owner-Review 19.11. — technischer Proof ok, gestalterisch nicht abgenommen; Straight/Blockbuster neu konzipieren. **Phase A-02** (`phase-a-02/`, Issue #24): Bubble-Punzenschutz (A/B/R jetzt 42–47 % statt 16–20 % Punzenfläche) und kollisionsfreies Bounce; vorläufig, nur ablehnend, `measured-uncalibrated` | ChatGPT (Research/Brief), Claude (Engine) | Owner-Sichtung Phase A-02; Letterform-Grammatiken für Straight/Blockbuster neu definieren (PR #25) | Owner: Sichtung A-02 (Schwellen, ungleiche Masse im Wort); Stildefinition vor dem nächsten Proof |
 | **Letterform-Vergleichsbibliothek** (Spec `LETTERFORM_COMPARISON_LIBRARY_SPEC_01.md`) | **Gate 1–3 umgesetzt:** Datenvertrag `contracts/letterform-comparison.v1.json` (1.1.0), Daten unter `research/archive/comparison/`, Fundstück-Browser unter `#/vergleich`. **Gate 3** (Owner-Freigabe 20.11.): Buchstabenvergleich `#/vergleich/buchstabe/<A–Z>` mit Auswahl und Gegenüberstellung (`?auswahl=`), Merkmalsvergleich `#/vergleich/merkmal/<tag>`, Befunde getrennt als Deutung. Datenstand: 60 Fundstücke, 27 gesichtet, 20 zulässige Buchstabenbeobachtungen aus 3 Archiven/Plattformen an 10 Buchstaben; 1 Befund. Technisch getestet; nicht visuell vom Owner geprüft | **Recherche nur ChatGPT**; Claude prüft und integriert | Owner: Sichtung Gate 3; ChatGPT: 9 Merkmals-Tags außerhalb der Tag-Liste klären (Build-Warnung `CMP_UNLISTED_FEATURE`), mehr Buchstaben je Plattform; Claude: Gate 4 erst nach Freigabe | Owner: Sichtung Gate 3 |
 | **Recherche Dortmund / Ruhrgebiet** | 5 Dortmund-Fotos aus Pixelprojekt *Lost Spaces Graffiti* (2010) auf Seitenebene gesichtet; keine Einzelglyphen transkribiert. *ALL SURFACE*-Vorschaubilder geprüft; INGRID Q01–Q06 weiterhin ohne Resultatzeilen | ChatGPT | Rechteklärung/physische Quellenprüfung und INGRID-Abfrage; erst dann repräsentative Stichprobe | Quellenzugang / Repräsentativität |
@@ -50,7 +50,7 @@ Eine grüne CI ist keine gestalterische oder inhaltliche Abnahme.
 
 ```bash
 npm ci
-npm test                 # Unit- und Abnahmetests (240 am 29.11., mit Font-Generator)
+npm test                 # Unit- und Abnahmetests (243 am 29.11., mit Font-Generator und Kleinbuchstaben)
 npm run test:browser     # Prüfstand, Editor, Creator, Archiv, Academy (CHROME=<pfad> setzen)
 npm run perf:editor      # Editor-Antwortzeiten
 ```

@@ -40,3 +40,5 @@ h3{font-size:19px;margin:1em 0 .5em}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 #d-title:focus{outline:none}
+.owner{border-left:4px solid var(--accent);padding:8px 12px;background:var(--panel);max-width:75ch}
+#grid-view .draft{margin-top:0}
