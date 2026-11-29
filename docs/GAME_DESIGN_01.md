@@ -1,6 +1,6 @@
 # NIGHTSHIFT – Spieldesign 01: Echtzeit-Taktik im Graffiti-Genre
 
-**Stand:** 29. November 2026 · **Zuständig:** Claude (Entwurf), Owner (Freigabe) · **Status:** Entwurf v0.2 zur Owner-Freigabe (Owner-Antworten vom 29.11. eingearbeitet)
+**Stand:** 29. November 2026 · **Zuständig:** Claude (Entwurf), Owner (Freigabe) · **Status:** v0.2, vom Owner freigegeben am 29.11.2026 (D-020)
 **Owner-Vorgaben vom 29.11.2026:** Spielgefühl wie ein Schleich- und Echtzeit-Taktikspiel (Genre-Vorbilder: Splinter Cell, Commandos, Company of Heroes) im Graffiti-Universum. Echtzeit mit Pause. Erster spielbarer Ausschnitt mit **einem** Writer. Setting der ersten Karte: **fiktives Zugdepot**. Name bleibt **NIGHTSHIFT**. Missionen in Phasen und Bereiche gegliedert; Flucht als eigene Sequenz.
 
 Dieses Dokument ersetzt die Spielidee aus `GAME_PROTOTYPE_PLAN_01.md` (eine Nacht verwalten). Der Prototyp 0.1 unter `/spiel/` bleibt als Vorstufe online, bis der neue Ausschnitt ihn ablöst.

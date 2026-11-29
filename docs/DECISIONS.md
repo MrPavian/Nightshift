@@ -110,3 +110,11 @@ D-015 — Blackbook Archive: generated data, complete German edition, versioned 
 
 **Rules:** Fictional place, no real locations, brands or real writers' works. Attention is an abstract mechanic, not a how-to. Points count quantity, variety and visibility, never style or quality. Plan: `docs/GAME_PROTOTYPE_PLAN_01.md`.
 
+## D-020 — Game design 01: real-time stealth tactics in the graffiti genre (owner approval 2026-11-29)
+
+**Decision:** NIGHTSHIFT becomes a real-time stealth-tactics game with pause (genre references Splinter Cell, Commandos, Company of Heroes – mechanics only, nothing copied). Missions in phases (planning, entering, checking, painting, retreat or escape) and areas; fictional equipment; an escape sequence in the style of a more realistic endless runner; difficulty levels that differ mainly in time pressure. First playable slice „Depot Nord“ with one writer. Name stays NIGHTSHIFT. The own lettering generator later becomes the blackbook and replaces the fonts; fonts are set for now.
+
+**Rules:** No violence; abstract mechanics only; real access routes, keys and tools for rail sites are neither researched nor modelled; moving trains and live rails are deadly hazards and never rewarded. Research for the game is Claude's task, ChatGPT may add to it.
+
+**Supersedes:** the game idea of `GAME_PROTOTYPE_PLAN_01.md` (D-019); prototype 0.1 stays online until the slice replaces it. **Document:** `docs/GAME_DESIGN_01.md`.
+
