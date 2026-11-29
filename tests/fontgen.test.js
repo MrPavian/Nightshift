@@ -16,7 +16,7 @@ test('every font is the unmodified file with a commercial-use licence text next 
     assert.ok(existsSync(FONT_DIR + f.licenseFile), `${f.id} licence text`);
     assert.match(f.license, /^(SIL Open Font License 1\.1|Apache License 2\.0)$/, f.id);
     const text = readFileSync(FONT_DIR + f.licenseFile, 'utf8');
-    assert.match(text, f.license.startsWith('SIL') ? /SIL OPEN FONT LICENSE Version 1\.1/ : /Apache License\s+Version 2\.0/, `${f.id} licence text matches`);
+    assert.match(text, f.license.startsWith('SIL') ? /SIL OPEN FONT LICENSE Version 1\.1|SIL Open Font License, Version 1\.1/i : /Apache License\s+Version 2\.0/, `${f.id} licence text matches`);
   }
   for (const F of Object.values(FORMATS)) for (const id of [...F.fonts, ...(F.tagFonts ?? [])]) assert.ok(fontById(id), id);
 });
@@ -31,8 +31,8 @@ test('TTF reader: metrics, A–Z a–z 0–9 present, outlines are closed paths 
       assert.match(g.path, /^M[-\d. ]+(?:[LQ][-\d. ]+)*Z(?:M[-\d. ]+(?:[LQ][-\d. ]+)*Z)*$/, `${f.id} ${c} path`);
       assert.ok(g.bbox.yMin < 0, `${f.id} ${c}: drawn above the baseline`);
     }
-    // Fonts with real lowercase letters have a descender on g; caps-style fonts do not.
-    if (['sedgwick-ave', 'rubik-bubbles'].includes(f.id)) assert.ok(F.glyph('g').bbox.yMax > 50, `${f.id}: g has a descender`);
+    // The catalogue says whether a font has real lowercase letters with descenders; caps-style fonts do not.
+    if (f.descender) assert.ok(F.glyph('g').bbox.yMax > 50, `${f.id}: g has a descender`);
     else assert.ok(F.glyph('g').bbox.yMax <= 50, `${f.id}: caps-style g without descender`);
     assert.equal(F.has('一'), false, `${f.id}: no CJK`);
   }
@@ -40,6 +40,21 @@ test('TTF reader: metrics, A–Z a–z 0–9 present, outlines are closed paths 
   assert.equal(loaded.get('bungee').unitsPerEm, 1000);
   assert.equal(loaded.get('permanent-marker').unitsPerEm, 1024);
   assert.equal(loaded.get('bungee').glyph('A').advance, 730);
+});
+
+test('catalogue: every font offered for at least one format, each format has a real choice, no duplicate files', () => {
+  assert.equal(new Set(FONTS.map((f) => f.file)).size, FONTS.length);
+  assert.equal(new Set(FONTS.map((f) => f.id)).size, FONTS.length);
+  for (const f of FONTS) assert.ok(f.formats.length && f.formats.every((x) => ['tag', 'throwup', 'piece'].includes(x)), f.id);
+  for (const fmt of ['tag', 'throwup', 'piece']) assert.ok(FORMATS[fmt].fonts.length >= 8, `${fmt}: ${FORMATS[fmt].fonts.length} fonts`);
+});
+
+test('„Neue Vorschläge“ walks through the whole font selection of a format', () => {
+  for (const fmt of ['tag', 'throwup', 'piece']) {
+    const seen = new Set();
+    for (let seed = 1; seed <= 6; seed++) for (const p of generateProposals({ text: 'Ruhr', format: fmt }, loaded, seed)) seen.add(p.fontId);
+    assert.ok(seen.size >= FORMATS[fmt].fonts.length - 1, `${fmt}: ${seen.size} of ${FORMATS[fmt].fonts.length} fonts in six rounds`);
+  }
 });
 
 test('path transform keeps the command structure and applies the matrix', () => {

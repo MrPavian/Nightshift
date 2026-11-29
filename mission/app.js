@@ -109,6 +109,7 @@ function renderPaint() {
   $('paint-reason').textContent = reasons.join(' · ');
   $('paint-props').innerHTML = P.props.map((p, i) => `<li><button type="button" data-pp="${i}" aria-pressed="${P.pick === i}" aria-label="Vorschlag ${i + 1}">${p.svg}</button></li>`).join('');
   $('paint-go').disabled = P.pick == null;
+  $('paint-more').hidden = !P.format || P.props.length < 2;
 }
 async function goPaint() {
   const P = painting, art = P.props[P.pick];
@@ -233,6 +234,7 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.pf) { painting.format = b.dataset.pf; painting.pick = null; painting.props = painting.format === 'piece' && S.draft === 'piece' && plan.draft != null ? [plan.drafts[plan.draft]] : proposalsFor(plan.name, painting.format, painting.seed++); if (painting.props.length === 1) painting.pick = 0; renderPaint(); }
   else if (b.dataset.pp != null) { painting.pick = +b.dataset.pp; renderPaint(); }
   else if (b.id === 'paint-go') goPaint();
+  else if (b.id === 'paint-more') { painting.props = proposalsFor(plan.name, painting.format, painting.seed++); painting.pick = null; renderPaint(); }
   else if (b.id === 'paint-cancel') closePaint();
   else if (b.dataset.esc && escape) escapeCommand(escape, b.dataset.esc);
   else if (b.id === 'again') startMission();

@@ -1,17 +1,17 @@
 // Font generator: renders a word in a licensed graffiti font as Tag, Throw-up, Piece or Bombing.
 // Pure and deterministic (same brief + seed → same SVG); no DOM. Fonts are parsed TTF objects from ttf.js.
 // The formats are game artworks, not a ladder: there is no Tag → Throw-up → Piece order (CLAUDE.md §3).
-import { fontById } from './fonts.js';
+import { fontById, fontsFor } from './fonts.js';
 
 export const FONTGEN_VERSION = 'fontgen/0.1.0';
 export const MAX_CHARS = 12;
 const ALLOWED = /^[A-Za-z0-9ÄÖÜäöüß !?.\-]$/;
 
 export const FORMATS = {
-  tag: { label: 'Tag', fonts: ['sedgwick-ave', 'permanent-marker'], text: 'Name in einer Farbe, schnell lesbar, mit Neigung und Rhythmus.' },
-  throwup: { label: 'Throw-up', fonts: ['rubik-bubbles', 'sedgwick-ave-display', 'permanent-marker'], text: 'Wenige Farben, Füllung und Außenkontur, Buchstaben überlappen zu einer Form. Rund ist nur der Startwert.' },
-  piece: { label: 'Piece', fonts: ['bungee', 'sedgwick-ave-display', 'rubik-bubbles'], text: 'Mehrfarbig mit Verlauf, Kontur, 3D-Block, Lichtkante und Hintergrund.' },
-  bombing: { label: 'Bombing', fonts: ['rubik-bubbles', 'sedgwick-ave-display'], tagFonts: ['sedgwick-ave', 'permanent-marker'], text: 'Eine Wandfläche mit mehreren schnellen Arbeiten desselben Namens: Throw-ups und Tags.' },
+  tag: { label: 'Tag', fonts: fontsFor('tag'), text: 'Name in einer Farbe, schnell lesbar, mit Neigung und Rhythmus.' },
+  throwup: { label: 'Throw-up', fonts: fontsFor('throwup'), text: 'Wenige Farben, Füllung und Außenkontur, Buchstaben überlappen zu einer Form. Rund ist nur der Startwert.' },
+  piece: { label: 'Piece', fonts: fontsFor('piece'), text: 'Mehrfarbig mit Verlauf, Kontur, 3D-Block, Lichtkante und Hintergrund.' },
+  bombing: { label: 'Bombing', fonts: fontsFor('throwup'), tagFonts: fontsFor('tag'), text: 'Eine Wandfläche mit mehreren schnellen Arbeiten desselben Namens: Throw-ups und Tags.' },
 };
 
 export const PALETTES = {
@@ -240,21 +240,25 @@ export function generateProposals(brief, loaded, seed = 1, count = 4) {
   const baselines = Object.keys(BASELINES);
   for (let i = baselines.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [baselines[i], baselines[j]] = [baselines[j], baselines[i]]; }
   const palStart = Math.floor(rand() * palIds.length);
+  // Each new seed starts somewhere else in the font list, so „Neue Vorschläge“ walks through the whole selection.
+  const fontStart = fontIds.length > count ? ((seed - 1) * count + Math.floor(rand() * count)) % fontIds.length : 0;
   const out = [];
   for (let i = 0; i < count; i++) {
-    const fontId = fontIds[i % fontIds.length];
+    const fontId = fontIds[(fontStart + i) % fontIds.length];
     const paletteId = palIds[(palStart + i) % palIds.length];
     const params = paramsFor(brief.format, rand, baselines[i % baselines.length]);
     const id = `p${seed}-${i + 1}`;
+    const pickTwo = (list, k) => [list[k % list.length], list[(k + 3) % list.length]];
+    const bombThrow = brief.format === 'bombing' ? pickTwo(F.fonts, fontStart + i) : null, bombTag = brief.format === 'bombing' ? pickTwo(F.tagFonts, fontStart + i * 2) : null;
     const fonts = brief.format === 'bombing'
-      ? { tag: F.tagFonts.map((f) => loaded.get(f)), throwup: F.fonts.map((f) => loaded.get(f)), primary: loaded.get(F.fonts[0]) }
+      ? { tag: bombTag.map((f) => loaded.get(f)), throwup: bombThrow.map((f) => loaded.get(f)), primary: loaded.get(bombThrow[0]) }
       : { primary: loaded.get(fontId) };
     const fontMeta = fontById(fontId);
     const pre = preflight(brief.text, fonts.primary, fontMeta);
-    const usedFonts = brief.format === 'bombing' ? [...F.fonts, ...F.tagFonts] : [fontId];
+    const usedFonts = brief.format === 'bombing' ? [...bombThrow, ...bombTag] : [fontId];
     if (!pre.ok) { out.push({ id, format: brief.format, fontId, paletteId, params, error: pre.errors.join(' ') }); continue; }
     const art = render(brief.format, fonts, pre.text, params, paletteId, `${brief.format}-${id}`);
-    out.push({ id, format: brief.format, fontId, usedFonts, paletteId, params, ...art, why: describe(brief.format, fontMeta, paletteId, params) });
+    out.push({ id, format: brief.format, fontId, usedFonts, paletteId, params, ...art, why: [...describe(brief.format, fontMeta, paletteId, params), ...(brief.format === 'bombing' ? [`Fonts: ${usedFonts.map((f) => fontById(f).name).join(', ')}`] : [])] });
   }
   return out;
 }
