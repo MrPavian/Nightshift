@@ -1,6 +1,12 @@
 # Changelog
 
+## 2026-11-29 — Academy lowercase sheets a–z stored and shown in the gallery (Claude)
 
+- Owner handed over all 26 lowercase study sheets (a–z; WebP 1536 × 1024, made with ChatGPT). Stored unchanged under `assets/design/reference/academy-lowercase/` with SHA-256 in `manifest.json` and 480 px thumbnails.
+- `README.md` states status (version 1, draft, not reviewed) and first observations (e.g. „Oberlänge“ on the a, „Auge“ for the counter of a/b/d, universal-looking percentages, stroke-order claims). Owner decision: the l with a right-angled foot is intended, and all 26 sheets go into the Academy.
+- `data/academy/lowercase-reference.v1.json`: sheet, thumbnail, practice word and first notes per letter (15 notes on 12 sheets, one general note on the missing x-height lines); review is a first AI look, not a full check.
+- Gallery `academy/`: upper- and lowercase on one page (`#gross`, `#klein`, `#a`–`#z`), paging within each set, owner note on the l. Pages deploy copies `academy-lowercase`. The PDF booklet still covers uppercase only.
+- Tests: `tests/academy-lowercase-reference.test.js` (3, incl. hashes against the manifest); gallery check now 52 cards and detail views a/l/z.
 
 ## 2026-11-20 — Archive: no stale app after a deploy; prominent original-image link (Claude)
 
