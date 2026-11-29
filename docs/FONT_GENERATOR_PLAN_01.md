@@ -8,7 +8,11 @@ Der eigene Buchstaben-Generator (C02–C05) braucht noch lange, bis er überzeug
 
 Anstoß war die Sammlung von Full Time Artists (fulltimeartists.com/graffiti_fonts). Dort sind die Fonts nach Kauf „royalty free“ kommerziell nutzbar. Ob das die Auslieferung in einem Spiel abdeckt, muss vor dem Kauf in der Lizenz geprüft werden. Deshalb startet der Generator mit freien Fonts mit klarer Lizenz.
 
-## Fonts der ersten Version
+## Fonts
+
+**Stand 29.11.2026:** 23 Fonts (8 für Tags, 10 für Throw-ups, 11 für Pieces; manche für mehrere Formate). Die vollständige Liste mit Gestaltung, Lizenz und Formaten steht in `assets/fonts/graffiti/README.md` und `src/fontgen/fonts.js`. „Neue Vorschläge“ geht reihum durch alle Fonts eines Formats.
+
+### Fonts der ersten Version
 
 | Font | Gestaltung | Lizenz | Gedacht für |
 |---|---|---|---|

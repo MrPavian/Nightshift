@@ -2,6 +2,15 @@
 
 
 
+
+## 2026-11-29 — 18 more graffiti fonts (Claude)
+
+- Owner asked for more choice. Added 18 fonts from the Google Fonts repository, unmodified, hash-pinned, with licence text: Rock Salt, Chewy (Apache 2.0); Knewave, Mansalva, Caveat Brush, Gochi Hand, Lacquer, Bagel Fat One, Titan One, Rubik Wet Paint, Kavoon, Freckle Face, Bowlby One, Black Ops One, Rubik Spray Paint, Faster One, Rubik Dirt, Bangers (SIL OFL 1.1). Now 23 fonts: 8 for tags, 10 for throw-ups, 11 for pieces.
+- Catalogue `src/fontgen/fonts.js` now states per font which formats it serves and whether it has real lowercase descenders; formats read their fonts from it.
+- „Neue Vorschläge“ walks through the whole selection of a format; bombings mix rotating pairs of throw-up and tag fonts and list them.
+- Mission „Depot Nord“: „Andere Vorschläge“ in the paint dialog.
+- Tests: catalogue (formats, no duplicates, at least 8 fonts per format) and rotation through all fonts; 265/265.
+
 ## 2026-11-29 — NIGHTSHIFT game design 01 and first playable slice „Depot Nord“ (Claude, D-020)
 
 - `docs/GAME_DESIGN_01.md` v0.2, approved by the owner: real-time stealth tactics with pause in the graffiti genre; missions in phases and areas; fictional equipment; escape sequence; difficulty levels by time pressure; fine, detailed voxel art with a dark, realistic look and strong lighting. Real access routes, keys and tools for rail sites are out of scope; live tracks are deadly hazards.
