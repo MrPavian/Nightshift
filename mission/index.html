@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIGHTSHIFT – Depot Nord</title>
+<script>
+  (function () {
+    var V = '0.187.0';
+    var local = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.search.indexOf('cdn') < 0;
+    var base = local ? '../node_modules/three/' : 'https://cdn.jsdelivr.net/npm/three@' + V + '/';
+    var map = document.createElement('script');
+    map.type = 'importmap';
+    map.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+    document.currentScript.after(map);
+  })();
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="game" class="game">
+  <div id="view" class="view" aria-label="Spielszene: Depot Nord, isometrische Ansicht"></div>
+
+  <header class="hud top" id="hud" hidden>
+    <div class="box"><span class="lab">Uhrzeit</span><strong id="h-clock">–</strong></div>
+    <div class="box"><span class="lab">Phase</span><strong id="h-phase">–</strong></div>
+    <div class="box area"><span class="lab">Bereich</span><strong id="h-area">–</strong></div>
+    <div class="box vis"><span class="lab">Sichtbarkeit</span><span class="bar"><span id="h-vis"></span></span></div>
+    <div class="box"><span class="lab">Dosen</span><strong id="h-cans">–</strong></div>
+    <div class="box items"><span class="lab">Ausrüstung</span><strong id="h-items">–</strong></div>
+  </header>
+
+  <nav class="hud bottom" id="controls" hidden aria-label="Steuerung">
+    <div class="group" role="group" aria-label="Bewegung">
+      <button type="button" data-mode="schleichen" title="Schleichen (C)">Schleichen</button>
+      <button type="button" data-mode="gehen" title="Gehen">Gehen</button>
+      <button type="button" data-mode="rennen" title="Rennen (Umschalt)">Rennen</button>
+    </div>
+    <div class="group">
+      <button type="button" id="b-paint" title="Malen (E)" disabled>Malen</button>
+      <button type="button" id="b-flee" class="danger" title="Fliehen (F)" hidden>Fliehen!</button>
+    </div>
+    <div class="group">
+      <button type="button" id="b-pause" title="Pause (Leertaste)">Pause</button>
+      <button type="button" id="b-cones" aria-pressed="true" title="Sichtkegel (V)">Sichtkegel</button>
+      <button type="button" id="b-rotl" title="Kamera drehen (Z)" aria-label="Kamera nach links drehen">⟲</button>
+      <button type="button" id="b-rotr" title="Kamera drehen (X)" aria-label="Kamera nach rechts drehen">⟳</button>
+      <button type="button" id="b-follow" class="wide" title="Kamera folgt dem Writer">Folgen</button>
+      <button type="button" id="b-save" title="Speichern">Speichern</button>
+      <button type="button" id="b-load" title="Laden">Laden</button>
+    </div>
+  </nav>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <ul class="objectives" id="objectives" hidden aria-label="Ziele"></ul>
+  <div class="paused" id="paused" hidden>Pause – Leertaste zum Weiterspielen. Wachen antippen zeigt ihre Runde.</div>
+
+  <!-- planning -->
+  <section class="sheet" id="plan" aria-labelledby="plan-title">
+    <p class="kicker">NIGHTSHIFT · Mission 1</p>
+    <h1 id="plan-title">Depot Nord</h1>
+    <p id="briefing" class="lead"></p>
+    <div class="cols">
+      <div>
+        <h2>Writer und Schwierigkeit</h2>
+        <label class="field">Writer-Name <input id="name" maxlength="12" spellcheck="false" value="Nightshift"></label>
+        <fieldset class="field"><legend>Schwierigkeitsgrad</legend><div id="diffs" class="chips"></div><p class="hint" id="diff-text"></p></fieldset>
+        <h2>Rucksack</h2>
+        <label class="check"><input type="checkbox" id="ladder"> Leiter – über die niedrige Mauer in der Mitte, aber kein Rennen, solange du sie trägst</label>
+        <p class="hint">Der Torschlüssel für das beleuchtete Tor liegt irgendwo auf der Brache. Die Zaunlücke ganz im Osten ist offen, aber weit.</p>
+      </div>
+      <div>
+        <h2>Blackbook</h2>
+        <p class="hint">Bereite dein Piece vor: Ein Entwurf aus dem Blackbook malt sich 20 % schneller.</p>
+        <ol class="props" id="drafts"></ol>
+        <p class="actions"><button type="button" class="btn ghost" id="more-drafts">Andere Entwürfe</button></p>
+      </div>
+    </div>
+    <p class="error" id="plan-error" role="alert" hidden></p>
+    <p class="actions"><button type="button" class="btn" id="start">Mission starten</button> <a class="btn ghost" href="../spiel/">Alter Prototyp</a></p>
+    <details class="help"><summary>Steuerung</summary>
+      <ul>
+        <li><b>Laufen:</b> auf den Boden klicken oder tippen; Doppelklick rennt. Tastatur: Pfeiltasten oder WASD.</li>
+        <li><b>Schleichen / Gehen / Rennen:</b> Schaltflächen unten; C schaltet Schleichen, Umschalt hält Rennen.</li>
+        <li><b>Malen:</b> neben einer markierten Fläche E oder „Malen“.</li>
+        <li><b>Pause:</b> Leertaste. <b>Sichtkegel:</b> V. <b>Kamera:</b> ziehen, Mausrad, Z und X drehen.</li>
+        <li><b>Verstecke</b> (dunkle Nischen) machen unsichtbar, solange du still stehst; auf „Normal“ und „Hart“ kannst du nur dort speichern.</li>
+        <li>Das Gleis ganz im Norden ist befahren und tödlich.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- paint dialog -->
+  <section class="sheet small" id="paint" hidden aria-labelledby="paint-title">
+    <h2 id="paint-title">Malen</h2>
+    <div id="paint-formats" class="chips"></div>
+    <p class="hint" id="paint-reason"></p>
+    <ol class="props" id="paint-props"></ol>
+    <p class="actions"><button type="button" class="btn" id="paint-go" disabled>Loslegen</button> <button type="button" class="btn ghost" id="paint-cancel">Abbrechen</button></p>
+  </section>
+
+  <!-- escape -->
+  <section class="escape" id="escape" hidden aria-label="Flucht">
+    <div id="escape-view" class="escape-view"></div>
+    <div class="escape-hud">
+      <div><span class="lab">Ausdauer</span><span class="bar"><span id="e-stamina"></span></span></div>
+      <div><span class="lab">Abstand</span><span class="bar warn"><span id="e-gap"></span></span></div>
+      <div><span class="lab">Weg</span><span class="bar"><span id="e-dist"></span></span></div>
+    </div>
+    <div class="escape-pad" aria-label="Flucht-Steuerung">
+      <button type="button" data-esc="links" aria-label="Links">◀</button>
+      <button type="button" data-esc="springen" aria-label="Springen">Springen</button>
+      <button type="button" data-esc="ducken" aria-label="Ducken">Ducken</button>
+      <button type="button" data-esc="rechts" aria-label="Rechts">▶</button>
+    </div>
+    <p class="hint escape-help">Pfeil links/rechts: Spur wechseln · Hoch oder Leertaste: über Zäune springen · Runter: unter Rohren ducken · Schutt: ausweichen</p>
+  </section>
+
+  <!-- result -->
+  <section class="sheet" id="result" hidden aria-labelledby="r-title" tabindex="-1">
+    <h2 id="r-title">Auswertung</h2>
+    <p class="lead" id="r-text"></p>
+    <p class="stars" id="r-stars" aria-label=""></p>
+    <ul class="objlist" id="r-obj"></ul>
+    <ul class="score" id="r-score"></ul>
+    <h3>Fotos am Morgen</h3>
+    <ol class="photos" id="r-photos"></ol>
+    <p class="actions"><button type="button" class="btn" id="again">Nochmal</button> <button type="button" class="btn ghost" id="replan">Zur Planung</button></p>
+  </section>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

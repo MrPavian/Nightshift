@@ -1,6 +1,6 @@
 # NIGHTSHIFT — Aktueller Stand
 
-**Stand:** 29. November 2026, Spiel-Prototyp 0.1 (D-019) nach Font-Generator 0.1 und Kleinbuchstaben a–z
+**Stand:** 29. November 2026, Spieldesign 01 freigegeben (D-020), erster Ausschnitt „Depot Nord“
 **Zweck:** die *eine* Stelle, an der der aktuelle Projektstand steht. Gilt für ChatGPT, Claude und den Owner gleichermaßen.
 
 > **Regel:** Wer etwas nach `main` bringt, aktualisiert diese Datei im selben Pull Request: Zeile in der Tabelle anpassen, offene Entscheidungen nachziehen, Datum oben ändern. Historie gehört ins [CHANGELOG](CHANGELOG.md), Entscheidungen ins [DECISIONS](DECISIONS.md), nicht hierher.
@@ -14,7 +14,7 @@
 | **C03 Stil-Resolver:** Bubble, Straight, Blockbuster; Wildstyle nur als Studie | implementiert, unkalibriert | Claude | in C04 weiterführen | Owner: Optik |
 | **Creator 0.1/0.2** (D-016, D-017): Wort → Brief → 4 Vorschläge → Export, Graffiti-Engine auf Skeletten | implementiert, unter `/creator/` | Claude | Skelette ↔ Master verknüpfen (mit C04/C05) | Owner: Optik |
 | **Font-Generator** (D-018): Tags, Throw-ups, Pieces, Bombings aus lizenzierten Fonts fürs Spiel | erste Version unter `/generator/`: 5 Fonts (OFL/Apache, unverändert, Hash geprüft), 4 Formate × 4 Vorschläge, Export SVG/PNG/Spiel-JSON | Claude | Owner-Sichtung; Spiel-Anbindung; weitere Fonts nach Lizenzprüfung | Owner: Optik |
-| **Spiel-Prototyp 0.1** (D-019): eine Nacht an einer fiktiven Straßenecke | unter `/spiel/`: 6 Wände, Tag/Throw-up/Piece aus dem Font-Generator, Zeit, Dosen, Aufmerksamkeit, Bombing-Nacht, Morgen mit Fotos und Punkten | Claude | Owner spielt; Balance; Setting entscheiden | Owner: Sichtung, Setting |
+| **Spiel NIGHTSHIFT** (D-020): Echtzeit-Schleich-Taktik im Graffiti-Genre, `docs/GAME_DESIGN_01.md` | **„Depot Nord“ 0.1** unter `/mission/`: Voxel-Grafik (düster, Flutlicht, Schatten, Dunst, Bloom), ein Writer, 3 Wachen mit Sichtkegel und 3 Zuständen, Licht als Spielregel, 3 Zugänge (Lücke, Tor mit Schlüssel, Mauer mit Leiter), Malen in Echtzeit mit Font-Generator-Arbeiten, Flucht-Sequenz, 3 Schwierigkeitsgrade, Speichern, Auswertung mit Sternen und Fotos. Prototyp 0.1 (`/spiel/`, D-019) bleibt als Vorstufe | Claude (Code, Recherche), ChatGPT (Recherche-Ergänzung) | Owner spielt; Balance; M2 (zweiter Writer, Ablenkung, Kameras, Grad „Wholecar“) | Owner: Spielgefühl, Optik |
 | **C04 Beziehungen & Vier-Konzept-Generierung** | nicht begonnen (nur Spezifikation) | Claude | starten | – |
 | **C05 Bearbeiten, Speichern, Export** | nicht begonnen | Claude | nach C04 | – |
 | **C08 Creator-first Studio** | nicht begonnen; Creator 0.1/0.2 ist Vorstufe und wird ersetzt | Claude | nach C05 | – |
@@ -51,7 +51,7 @@ Eine grüne CI ist keine gestalterische oder inhaltliche Abnahme.
 
 ```bash
 npm ci
-npm test                 # Unit- und Abnahmetests (251 am 29.11., mit Spiel-Prototyp)
+npm test                 # Unit- und Abnahmetests (263 am 29.11., mit „Depot Nord“)
 npm run test:browser     # Prüfstand, Editor, Creator, Archiv, Academy (CHROME=<pfad> setzen)
 npm run perf:editor      # Editor-Antwortzeiten
 ```

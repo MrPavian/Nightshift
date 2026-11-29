@@ -1,6 +1,16 @@
 # Changelog
 
 
+
+## 2026-11-29 — NIGHTSHIFT game design 01 and first playable slice „Depot Nord“ (Claude, D-020)
+
+- `docs/GAME_DESIGN_01.md` v0.2, approved by the owner: real-time stealth tactics with pause in the graffiti genre; missions in phases and areas; fictional equipment; escape sequence; difficulty levels by time pressure; fine, detailed voxel art with a dark, realistic look and strong lighting. Real access routes, keys and tools for rail sites are out of scope; live tracks are deadly hazards.
+- `research/GAME_RESEARCH_TIME_ATMOSPHERE_01.md`: first research round (Claude) – no published per-format timings found; time values stay game values tuned by playtests.
+- Logic `src/game/stealth/` (pure, deterministic 20 Hz): grid with light and shadow, A* path finding (never onto the live track), sight cones that reach further in light, noise, guard state machine (calm, suspicious, alarm) with a moment to react, fresh paint makes guards suspicious, real-time painting with progress kept, blackbook draft paints 20 % faster, three difficulty levels, quick save/restore, escape sequence (three lanes, jump, duck, stamina, pursuer distance), stars for objectives and staying unseen only. Mission „Depot Nord“ as data (`nightshift.mission.v1`).
+- Voxel models generated in code (`voxels.js`): wagons with doors, windows, bogies, rust and faded stripe; containers, hall, guard hut, masts, fences, gate, low wall, figures, track bed with rails and sleepers.
+- Page `mission/`: Three.js world with moonlight, sodium floodlights with shadows, visible light shafts in haze, bloom, wet reflective patches, guard torches; planning (writer name, difficulty, ladder, blackbook draft), HUD (time, phase, area, visibility, cans, equipment), controls for mouse/touch/keyboard, paint dialog with font-generator proposals drawn onto the wagon, escape view, result with stars and morning photos.
+- Tests: `tests/game-stealth.test.js` (12); browser check `tools/game/check-mission.mjs` (planning, automatic quiet run with painted piece and photo, escape). Deployed under `/mission/`; `/spiel/` links to it.
+
 ## 2026-11-29 — Game prototype 0.1: one night at the corner (Claude, D-019)
 
 - Owner decision D-019 after the plan `docs/GAME_PROTOTYPE_PLAN_01.md` (with attention meter).
