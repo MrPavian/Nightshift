@@ -91,3 +91,14 @@ D-015 — Blackbook Archive: generated data, complete German edition, versioned 
 - The editable glyph masters (C02) and the C03 resolver stay in place for the editor.
 - Skeleton and master are not linked yet. This is a second geometry source and a deliberate interim step. The link (skeleton ↔ master, or generating the masters from skeletons) has to be settled with C04/C05.
 - Research basis: `research/GRAFFITI_STYLE_MOVES_WEB_SURVEY_01.md`.
+
+## D-018 — Font generator for game artworks (owner decision 2026-11-29)
+
+**Decision:** Until NIGHTSHIFT's own lettering generator (C02–C05) produces convincing graffiti, a font generator renders game artworks from licensed graffiti fonts in four formats: Tag, Throw-up, Piece and Bombing. It runs alongside the own generator and does not replace it; C04 and the following packages stay in the plan.
+
+**Why:** The owner wants to reach the actual game sooner. Prompted by the Full Time Artists collection (fulltimeartists.com/graffiti_fonts).
+
+**Rules:** Start with fonts under SIL OFL 1.1 or Apache 2.0 (commercial use and bundling allowed), stored unmodified and hash-pinned; no format conversion of font files (OFL "Modified Version"). Purchased fonts only after their licence is checked for game distribution. No fonts named after or modelled on real writers. Bombing is modelled as a practice (several quick works on a wall), not as a lettering style. Tag is available in the font generator; the open question HST-01 (Tag in the own generator's 1.0) is not decided by this.
+
+**Plan:** `docs/FONT_GENERATOR_PLAN_01.md`.
+

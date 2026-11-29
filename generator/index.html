@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font-Generator · NIGHTSHIFT</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <p class="kicker">NIGHTSHIFT · Spiel-Grafiken</p>
+  <h1>Font-Generator</h1>
+  <p class="lead">Erzeugt Tags, Throw-ups, Pieces und Bombings aus lizenzierten Graffiti-Fonts – für das Spiel. Eine Vorstufe: Der eigene Buchstaben-Generator von NIGHTSHIFT kommt später und ersetzt die Fonts nicht, sondern ergänzt sie.</p>
+</header>
+<main id="main">
+  <form id="brief" class="brief" autocomplete="off">
+    <div class="field">
+      <label for="word">Wort</label>
+      <input id="word" name="word" maxlength="12" value="Nightshift" spellcheck="false">
+    </div>
+    <fieldset class="field">
+      <legend>Format</legend>
+      <div class="chips" id="formats"></div>
+      <p class="hint" id="format-text"></p>
+    </fieldset>
+    <div class="row">
+      <div class="field" id="font-field">
+        <label for="font">Font</label>
+        <select id="font"></select>
+      </div>
+      <div class="field">
+        <label for="palette">Farben</label>
+        <select id="palette"></select>
+      </div>
+    </div>
+    <p class="actions"><button type="submit" class="btn">Vorschläge erzeugen</button> <button type="button" class="btn ghost" id="again">Neue Vorschläge</button></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+  <section aria-labelledby="res-title">
+    <h2 id="res-title">Vorschläge</h2>
+    <p class="hint" id="status" role="status">Fonts werden geladen …</p>
+    <ol class="results" id="results"></ol>
+  </section>
+  <section class="fonts" aria-labelledby="fonts-title">
+    <h2 id="fonts-title">Fonts und Lizenzen</h2>
+    <p class="hint">Alle Fonts liegen unverändert im Projekt und erlauben kommerzielle Nutzung, auch in Spielen. Die erzeugten Grafiken sind eigene Arbeiten; der Spiel-Export nennt trotzdem Font, Gestaltung und Lizenz.</p>
+    <ul id="font-list"></ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>Darstellung eines Fonts, keine eigene Buchstabenkonstruktion. Kein Kerning. Optik nicht vom Owner abgenommen. Plan: <a href="https://github.com/MrPavian/Nightshift/blob/main/docs/FONT_GENERATOR_PLAN_01.md">FONT_GENERATOR_PLAN_01</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
