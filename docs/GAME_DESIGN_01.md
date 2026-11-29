@@ -100,7 +100,7 @@ Du steuerst einen Writer direkt durch eine isometrische Karte bei Nacht. Ziel is
 | Malen | Fläche anklicken, wenn nah | E |
 | Pause | Schaltfläche | Leertaste |
 | Sichtkegel einblenden | Schaltfläche, oder Wache antippen | V |
-| Kamera | ziehen / zwei Finger | Q, E für Drehen in 90°-Schritten; + und − für Zoom |
+| Kamera | ziehen / zwei Finger | Z und X für Drehen in 90°-Schritten; + und − für Zoom |
 
 In der Pause kann man Wachen antippen, um ihre Route zu sehen.
 
