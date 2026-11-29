@@ -175,7 +175,9 @@ In der Pause kann man Wachen antippen, um ihre Route zu sehen.
 
 ## 6. Technik
 
-- **Darstellung:** Three.js (im Projekt), isometrische orthografische Kamera in vier Drehungen. Einfache Low-Poly-Formen und prozedurale Texturen, keine fremden Grafiken.
+- **Grafikstil: Voxel, fein und detailliert** (Owner, 29.11.2026). Die Welt besteht aus kleinen Würfeln: Startwert 10 cm Kantenlänge für Gebäude, Waggons, Zäune und Figuren, feiner (5 cm) für kleine Dinge wie Dosen, Lampen und Schilder. Waggons, Container und Gebäude bekommen Details wie Türen, Fenster, Nieten, Rost, Kabel, Schotter und Schwellen. Alle Modelle werden im Projekt selbst aus Daten oder prozedural erzeugt, keine fremden Modelle.
+- **Graffiti auf Voxel-Flächen:** Die Arbeiten aus dem Font-Generator liegen als hochaufgelöste Textur auf der Voxel-Fläche (wie ein Abziehbild), damit Buchstaben scharf bleiben. Die Voxel-Struktur der Fläche (Fugen, Sicken, Nieten) bleibt darunter sichtbar.
+- **Darstellung:** Three.js (im Projekt), isometrische orthografische Kamera in vier Drehungen. Viele Voxel werden zu wenigen Netzen zusammengefasst (nur sichtbare Außenflächen, gleiche Farben zu größeren Flächen verschmolzen), damit es auch auf Tablets flüssig läuft. Licht und Schatten der Flutlichter sind echte Szenenlichter.
 - **Spiellogik getrennt von der Darstellung** in `src/game/stealth/`:
   - Raster-Karte mit Feldtypen (frei, blockiert, Deckung, Versteck, bemalbar), Lichtwerte je Feld.
   - Wegfindung (A*) für Writer und Wachen.
