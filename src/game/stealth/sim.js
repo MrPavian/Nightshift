@@ -254,7 +254,7 @@ function end(state, reason) {
 export function resolveEscape(state, escaped) { return end(state, escaped ? 'entkommen' : 'erwischt'); }
 
 export const RESULT_TEXT = {
-  erfolg: 'Geschafft. Du bist unerkannt raus.',
+  erfolg: 'Geschafft. Du bist raus.',
   entkommen: 'Entkommen. Die Arbeiten bleiben, aber die Nacht war zu laut.',
   erwischt: 'Erwischt. Mission gescheitert.',
   gefahr: 'Das Gleis war befahren. Mission gescheitert – dort hat niemand etwas verloren.',

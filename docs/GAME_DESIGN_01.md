@@ -1,6 +1,6 @@
 # NIGHTSHIFT – Spieldesign 01: Echtzeit-Taktik im Graffiti-Genre
 
-**Stand:** 29. November 2026 · **Zuständig:** Claude (Entwurf), Owner (Freigabe) · **Status:** v0.2, vom Owner freigegeben am 29.11.2026 (D-020)
+**Stand:** 29. November 2026 · **Zuständig:** Claude (Entwurf), Owner (Freigabe) · **Status:** v0.2, vom Owner freigegeben am 29.11.2026 (D-020); erster Ausschnitt „Depot Nord“ (M1) umgesetzt unter `/mission/`
 **Owner-Vorgaben vom 29.11.2026:** Spielgefühl wie ein Schleich- und Echtzeit-Taktikspiel (Genre-Vorbilder: Splinter Cell, Commandos, Company of Heroes) im Graffiti-Universum. Echtzeit mit Pause. Erster spielbarer Ausschnitt mit **einem** Writer. Setting der ersten Karte: **fiktives Zugdepot**. Name bleibt **NIGHTSHIFT**. Missionen in Phasen und Bereiche gegliedert; Flucht als eigene Sequenz.
 
 Dieses Dokument ersetzt die Spielidee aus `GAME_PROTOTYPE_PLAN_01.md` (eine Nacht verwalten). Der Prototyp 0.1 unter `/spiel/` bleibt als Vorstufe online, bis der neue Ausschnitt ihn ablöst.
@@ -199,7 +199,7 @@ Crew und Wechsel zwischen Writern, Ablenkung (z. B. etwas werfen), Klettern auf 
 
 | Stufe | Inhalt |
 |---|---|
-| M1 | „Depot Nord“ wie oben |
+| M1 | „Depot Nord“ wie oben – umgesetzt (Version 0.1), Grad „Wholecar“ folgt mit M2 |
 | M2 | Grad „Wholecar“, zweiter Writer mit eigener Fähigkeit (z. B. Schmiere: sieht weiter, warnt), Ablenkung, Kameras, Wechsel zwischen Figuren |
 | M3 | drei Missionen an verschiedenen Orten, Ruf und Freischaltungen (Farben, Fonts, Ausrüstung) |
 | M4 | Kampagne, eigener Buchstaben-Generator als Blackbook |
