@@ -1,0 +1,302 @@
+{
+  "schema": "nightshift.academy.lowercase-reference.v1",
+  "version": "1.0.0",
+  "status": "Entwurf",
+  "source": {
+    "images": "assets/design/reference/academy-lowercase/",
+    "origin": "vom Owner mit ChatGPT entwickelt",
+    "handedOver": "2026-11-29"
+  },
+  "decision": "Owner, 29.11.2026: Alle 26 Kleinbuchstaben-Blätter kommen als Version 1 (Entwurf) in die Academy, wie die Großbuchstaben. Das l mit rechtwinkligem Fuß ist gewollt.",
+  "review": {
+    "by": "Claude (KI)",
+    "date": "2026-11-29",
+    "method": "Erste Durchsicht beim Ablegen, keine vollständige Prüfung aller Felder wie bei den Großbuchstaben. Keine Prüfung durch Menschen.",
+    "limits": "Blätter ohne Eintrag sind nicht fehlerfrei, sondern noch nicht vollständig geprüft. Die allgemeinen Hinweise der Großbuchstaben gelten auch hier. Feld 0 = Kopfzeile."
+  },
+  "generalFrom": "data/academy/uppercase-reference.v1.json",
+  "general": [
+    {
+      "id": "feld-3-kleinbuchstaben-raster",
+      "panels": [
+        3
+      ],
+      "kind": "Lücke",
+      "issue": "Das Raster setzt die ganze Höhe H = 100 % und zeigt keine Linien für Grundlinie, x-Höhe, Oberlänge und Unterlänge.",
+      "correction": "Kleinbuchstaben werden an diesen vier Linien gemessen; Breiten beziehen sich besser auf die x-Höhe."
+    }
+  ],
+  "letters": {
+    "a": {
+      "image": "assets/design/reference/academy-lowercase/a.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/a.webp",
+      "practiceWord": "area",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Sachfehler",
+          "issue": "„Oberlänge (Schulter)“",
+          "correction": "Das a hat keine Oberlänge; es bleibt in der x-Höhe. Der obere Bogen ist die Schulter."
+        },
+        {
+          "panel": 3,
+          "kind": "Sachfehler",
+          "issue": "„Oberlänge: ca. 15–30 %“",
+          "correction": "Entfällt; das a hat keine Oberlänge."
+        },
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Auge (Innenraum)“",
+          "correction": "Der geschlossene Innenraum des a heißt Punze. „Auge“ ist beim e üblich."
+        }
+      ]
+    },
+    "b": {
+      "image": "assets/design/reference/academy-lowercase/b.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/b.webp",
+      "practiceWord": "bude",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Auge (Innenraum)“",
+          "correction": "Der geschlossene Innenraum des b heißt Punze. „Auge“ ist beim e üblich."
+        },
+        {
+          "panel": 7,
+          "kind": "Prozessbehauptung",
+          "issue": "„Entsteht aus einer senkrechten Aufwärtsbewegung“",
+          "correction": "Die Strichfolge ist am Bild nicht ablesbar; als eine mögliche Ausführung kennzeichnen."
+        }
+      ]
+    },
+    "c": {
+      "image": "assets/design/reference/academy-lowercase/c.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/c.webp",
+      "practiceWord": "crew",
+      "issues": []
+    },
+    "d": {
+      "image": "assets/design/reference/academy-lowercase/d.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/d.webp",
+      "practiceWord": "mind",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Auge (Innenraum)“",
+          "correction": "Der geschlossene Innenraum des d heißt Punze. „Auge“ ist beim e üblich."
+        }
+      ]
+    },
+    "e": {
+      "image": "assets/design/reference/academy-lowercase/e.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/e.webp",
+      "practiceWord": "crew",
+      "issues": []
+    },
+    "f": {
+      "image": "assets/design/reference/academy-lowercase/f.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/f.webp",
+      "practiceWord": "flow",
+      "issues": []
+    },
+    "g": {
+      "image": "assets/design/reference/academy-lowercase/g.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/g.webp",
+      "practiceWord": "gang",
+      "issues": []
+    },
+    "h": {
+      "image": "assets/design/reference/academy-lowercase/h.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/h.webp",
+      "practiceWord": "home",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Sachfehler",
+          "issue": "„Abgang (Unterlänge)“",
+          "correction": "Das h hat keine Unterlänge; der rechte Stamm endet auf der Grundlinie."
+        }
+      ]
+    },
+    "i": {
+      "image": "assets/design/reference/academy-lowercase/i.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/i.webp",
+      "practiceWord": "mind",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Auge/Innenraum (keins)“",
+          "correction": "Kein Bauteil; streichen. Das i besteht aus Stamm und Punkt (i-Punkt)."
+        }
+      ]
+    },
+    "j": {
+      "image": "assets/design/reference/academy-lowercase/j.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/j.webp",
+      "practiceWord": "joint",
+      "issues": []
+    },
+    "k": {
+      "image": "assets/design/reference/academy-lowercase/k.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/k.webp",
+      "practiceWord": "kiosk",
+      "issues": []
+    },
+    "l": {
+      "image": "assets/design/reference/academy-lowercase/l.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/l.webp",
+      "practiceWord": "logik",
+      "issues": [],
+      "ownerNote": "Owner-Entscheidung 29.11.2026: Das l mit rechtwinkligem Fuß ist gewollt."
+    },
+    "m": {
+      "image": "assets/design/reference/academy-lowercase/m.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/m.webp",
+      "practiceWord": "metro",
+      "issues": []
+    },
+    "n": {
+      "image": "assets/design/reference/academy-lowercase/n.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/n.webp",
+      "practiceWord": "neon",
+      "issues": []
+    },
+    "o": {
+      "image": "assets/design/reference/academy-lowercase/o.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/o.webp",
+      "practiceWord": "home",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Strichstärke (Loop)“",
+          "correction": "Strichstärke ist eine Eigenschaft, kein Bauteil; „Loop“ ohne Übersetzung. Besser: Bogen, Punze, dünnste und dickste Stelle."
+        }
+      ]
+    },
+    "p": {
+      "image": "assets/design/reference/academy-lowercase/p.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/p.webp",
+      "practiceWord": "park",
+      "issues": [
+        {
+          "panel": 3,
+          "kind": "Lücke",
+          "issue": "Raster ohne Grundlinie und x-Höhe",
+          "correction": "Beim p liegt die Unterlänge unter der Grundlinie; Grundlinie, x-Höhe und Unterlängenlinie einzeichnen."
+        }
+      ]
+    },
+    "q": {
+      "image": "assets/design/reference/academy-lowercase/q.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/q.webp",
+      "practiceWord": "liquid",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Stamm (Abstrich)“",
+          "correction": "„Abstrich“ beschreibt eine Bewegung, kein Bauteil; „Stamm mit Unterlänge“."
+        },
+        {
+          "panel": 3,
+          "kind": "Lücke",
+          "issue": "Raster ohne Grundlinie und x-Höhe",
+          "correction": "Grundlinie, x-Höhe und Unterlängenlinie einzeichnen."
+        }
+      ]
+    },
+    "r": {
+      "image": "assets/design/reference/academy-lowercase/r.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/r.webp",
+      "practiceWord": "ruhr",
+      "issues": []
+    },
+    "s": {
+      "image": "assets/design/reference/academy-lowercase/s.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/s.webp",
+      "practiceWord": "street",
+      "issues": []
+    },
+    "t": {
+      "image": "assets/design/reference/academy-lowercase/t.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/t.webp",
+      "practiceWord": "time",
+      "issues": [
+        {
+          "panel": 7,
+          "kind": "Prozessbehauptung",
+          "issue": "„Erst den Stamm, dann den Querbalken“",
+          "correction": "Die Strichfolge ist am Bild nicht ablesbar; als eine mögliche Ausführung kennzeichnen."
+        }
+      ]
+    },
+    "u": {
+      "image": "assets/design/reference/academy-lowercase/u.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/u.webp",
+      "practiceWord": "urban",
+      "issues": []
+    },
+    "v": {
+      "image": "assets/design/reference/academy-lowercase/v.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/v.webp",
+      "practiceWord": "vibe",
+      "issues": []
+    },
+    "w": {
+      "image": "assets/design/reference/academy-lowercase/w.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/w.webp",
+      "practiceWord": "wow",
+      "issues": [
+        {
+          "panel": 2,
+          "kind": "Begriff",
+          "issue": "„Mittelsteg (Verbindung)“",
+          "correction": "Gemeint ist der mittlere Scheitel, an dem die inneren Schrägen zusammenlaufen."
+        }
+      ]
+    },
+    "x": {
+      "image": "assets/design/reference/academy-lowercase/x.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/x.webp",
+      "practiceWord": "mix",
+      "issues": []
+    },
+    "y": {
+      "image": "assets/design/reference/academy-lowercase/y.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/y.webp",
+      "practiceWord": "youth",
+      "issues": [
+        {
+          "panel": 1,
+          "kind": "Begriff",
+          "issue": "„absteigende Schleife (Descender)“",
+          "correction": "Das gezeichnete y hat keine Schleife; „Descender“ heißt Unterlänge."
+        },
+        {
+          "panel": 0,
+          "kind": "Tippfehler",
+          "issue": "„MASTER CONTROL PROMPT 04“",
+          "correction": "Die anderen Blätter nennen 01."
+        }
+      ]
+    },
+    "z": {
+      "image": "assets/design/reference/academy-lowercase/z.webp",
+      "thumb": "assets/design/reference/academy-lowercase/thumbs/z.webp",
+      "practiceWord": "zone",
+      "issues": [
+        {
+          "panel": 7,
+          "kind": "Prozessbehauptung",
+          "issue": "„Das z besteht aus drei deutlichen Zügen: oben, diagonal, unten“",
+          "correction": "Zahl und Reihenfolge der Züge sind am Bild nicht ablesbar."
+        }
+      ]
+    }
+  }
+}
