@@ -53,6 +53,9 @@ Jede Mission läuft in Phasen ab, und die Karte ist in **Bereiche** gegliedert (
 - **Patrouille:** feste Route aus Wegpunkten mit Wartezeiten und Blickrichtungen. Manche Wachen stehen und schwenken eine Lampe.
 - **Sichtkegel:** Winkel und Reichweite. Im Licht sehen sie weiter. Der Kegel ist einblendbar und hat zwei Zonen: nah (sofort Verdacht) und fern (Verdacht baut sich langsam auf).
 - **Hören:** Lärm hat einen Radius. Eine Wache im Radius dreht sich zur Quelle und geht nachsehen.
+- **Taschenlampe** (Owner, 29.11.2026): Jede Wache trägt eine Lampe mit schmalem Strahl (etwa 25°) und größerer Reichweite (etwa 10 m). Was der Strahl trifft, ist voll ausgeleuchtet, auch im Dunkeln; im Strahl steigt der Verdacht deutlich schneller, frische Farbe im Strahl fällt sofort auf. Beim Patrouillieren schwenkt der Strahl leicht, beim Suchen weiter. Der Strahl ist im Sichtkegel als hellerer Streifen eingezeichnet, und das Licht in der Szene zeigt genau dorthin.
+- **Geräusch sichtbar:** Ringe um den Writer zeigen, wie weit Schritte und Malen zu hören sind.
+- **Sprechblasen** beim Wechsel der Zustände („Hallo?“, „Da ist jemand!“, „Wohl eine Katze.“).
 - **Zustände:**
   1. *Ruhig:* folgt der Route.
   2. *Misstrauisch:* geht zum letzten Hinweis (Geräusch, kurz gesehene Figur, frische Farbe), sucht kurz, kehrt dann zurück.

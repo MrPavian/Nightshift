@@ -39,6 +39,7 @@ export const DEPOT_NORD = {
   ],
   cells: [
     { x: 20, y: 26, type: 'versteck' }, { x: 14, y: 10, type: 'versteck' }, { x: 25, y: 15, type: 'versteck' }, { x: 38, y: 22, type: 'versteck' },
+    { x: 34, y: 19, type: 'versteck' }, // dark corner at the end of the main wagon: wait here while the fence guard passes
   ],
   lights: [
     { id: 'flut-west', x: 19.5, y: 10.5, radius: 9, intensity: 0.9, kind: 'flutlicht' },

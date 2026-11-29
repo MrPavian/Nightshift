@@ -4,6 +4,15 @@
 
 
 
+
+## 2026-11-29 — „Depot Nord“: torch beam as a rule, visible noise, speech bubbles (Claude)
+
+- Owner asked whether guards react to sounds and to a brief glimpse in their torch light. Sounds and glimpses already counted; the torch was only drawn. Now it is a rule: narrow beam (25°), range 10 m × difficulty, lights what it hits fully even in the dark, suspicion rises 2.5× faster in it, fresh paint in it is noticed at once (suspicion 0.6). The beam swings slightly on patrol and wider while searching; the drawn cone shows it as a brighter strip and the scene's torch light points the same way.
+- Noise rings around the writer, as large as the hearing radius of steps and painting.
+- Speech bubbles on state changes (gender-neutral lines).
+- Balance: a new hiding spot in the dark corner at the end of the main wagon (34,19), so the piece can be painted in rounds while guards pass. The quiet route in tests and the browser check now waits on the street, enters through the dark gap and paints in rounds; „Hart“ is now genuinely hard (the scripted route does not solve it).
+- Tests: torch beam (range, narrowness, faster suspicion, swing); quiet run updated; 270/270.
+
 ## 2026-11-29 — „Depot Nord“ graphics pass 1 (Claude)
 
 - **Figures:** finer voxels (3.5 cm), built from torso, legs and arms on pivots; walk, sneak, run and paint animations; writer with hood, scarf, backpack, cargo trousers and can; guards with cap, reflective band and torch. The writer gets a faint fill light and a ground ring so the player always finds them; standing upright while painting.

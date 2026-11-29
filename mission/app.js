@@ -257,19 +257,31 @@ $('quality').addEventListener('change', () => { plan.quality = $('quality').valu
 
 // ---------- browser check (?selftest&auto): plays the quiet route from the tests at high speed ----------
 async function autoplay() {
+  // the quiet route from tests/game-stealth.test.js: wait on the street, slip in through the dark gap,
+  // paint in rounds and hide in the dark corner while guards pass
   const until = (pred, max = 300) => { for (let i = 0; i < max * 20 && S.phase === 'mission' && !pred(); i++) step(S, M); };
   const guard = (id) => S.guards.find((g) => g.id === id);
-  plan.ladder = true; plan.draft = 0; await startMission();
-  act({ type: 'mode', mode: 'gehen' }); act({ type: 'moveTo', x: 27.5, y: 28.5 }); until(() => !S.writer.path, 60);
-  act({ type: 'mode', mode: 'schleichen' }); until(() => guard('gleise').wp === 5 && guard('zaun').x > 38);
-  act({ type: 'moveTo', x: 30.5, y: 19.5 }); until(() => !S.writer.path, 60);
-  painting = { spot: M.spots[0], format: 'piece', props: [plan.drafts[0]], pick: 0 }; await goPaint();
-  until(() => S.spots.p1.done, 60);
+  const go = (x, y, mode = 'schleichen') => { act({ type: 'mode', mode }, true); act({ type: 'moveTo', x, y }, true); until(() => !S.writer.path, 120); };
+  const danger = () => Math.abs(guard('zaun').x - 30.5) < 11 || (guard('gleise').y > 19 && Math.abs(guard('gleise').x - 30.5) < 11);
+  plan.ladder = false; plan.draft = 0; await startMission();
+  go(46.5, 30.5, 'gehen');
+  until(() => guard('zaun').x < 24 && guard('zaun').wp === 0 && guard('gleise').wp === 5 && guard('gleise').x < 30, 400);
+  go(34.5, 19.5, 'gehen');
+  let first = true;
+  for (let k = 0; k < 20 && !S.spots.p1.done && S.phase === 'mission'; k++) {
+    until(() => !danger(), 200);
+    go(30.5, 19.5);
+    if (first) { painting = { spot: M.spots[0], format: 'piece', props: [plan.drafts[0]], pick: 0 }; await goPaint(); first = false; }
+    else act({ type: 'paint', spot: 'p1', format: 'piece' }, true);
+    until(() => S.spots.p1.done || danger(), 60);
+    act({ type: 'stopPaint' }, true);
+    if (!S.spots.p1.done) go(34.5, 19.5);
+  }
   world.update(S, { cones: true });
-  selftest.paintedTexture = true;
+  selftest.paintedTexture = S.spots.p1.done;
   if (Q.has('nachmalen')) { selftest.ready = true; hud(); publish(); return 'hold'; }
-  until(() => guard('zaun').x > 38, 120);
-  act({ type: 'mode', mode: 'rennen' }); act({ type: 'moveTo', x: 0.5, y: 30.5 }); until(() => S.phase !== 'mission', 120);
+  go(34.5, 19.5); until(() => guard('zaun').x < 22 && guard('zaun').wp === 0, 200);
+  go(46.5, 30.5, 'gehen'); go(0.5, 30.5, 'gehen'); until(() => S.phase !== 'mission', 120);
   if (S.phase === 'flucht') { startEscape(); while (!escape.over) { const a = autopilot(escape); if (a) escapeCommand(escape, a); escapeStep(escape); } escView.update(escape); endEscape(); }
   showResult();
 }
@@ -280,7 +292,9 @@ try {
   renderPlan();
   requestAnimationFrame(frame);
   if (Q.has('auto')) { if (await autoplay() === 'hold') { paused = true; } }
-  else if (Q.has('start') || Q.has('flucht')) { await startMission(); if (Q.has('flucht')) { S.guards[0].state = 'alarm'; act({ type: 'flee' }); startEscape(); if (Q.has('autoflucht')) { while (!escape.over) { const a = autopilot(escape); if (a) escapeCommand(escape, a); escapeStep(escape); } escView.update(escape); endEscape(); showResult(); } } }
+  else if (Q.has('start') || Q.has('flucht')) { await startMission();
+    if (Q.get('pos')) { const [x, y] = Q.get('pos').split(',').map(Number); Object.assign(S.writer, { x, y }); } // dev/proof hook: start position
+    if (Q.get('lauf')) { const [x, y] = Q.get('lauf').split(',').map(Number); act({ type: 'mode', mode: 'rennen' }, true); act({ type: 'moveTo', x, y }, true); } if (Q.has('flucht')) { S.guards[0].state = 'alarm'; act({ type: 'flee' }); startEscape(); if (Q.has('autoflucht')) { while (!escape.over) { const a = autopilot(escape); if (a) escapeCommand(escape, a); escapeStep(escape); } escView.update(escape); endEscape(); showResult(); } } }
   selftest.ready = true;
 } catch (e) { selftest.errors.push(e.message); $('plan-error').hidden = false; $('plan-error').textContent = `Fehler: ${e.message}`; }
 publish();

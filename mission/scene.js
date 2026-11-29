@@ -160,6 +160,8 @@ export function createWorld(host, mission, state, { quality = 'hoch' } = {}) {
   exitM.rotation.x = -Math.PI / 2; exitM.position.copy(W(1, 30.5, 0.04)); scene.add(exitM);
 
   // actors
+  const rings = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 48), new THREE.MeshBasicMaterial({ color: '#e8eef6', transparent: true, opacity: 0, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return { mesh: m, life: 0, max: 1 }; });
+  let noiseT = 0;
   const writerRig = makeRig('writer', { glow: '#1a2228' }), writer = writerRig.group; scene.add(writer);
   // the player must always find their writer: faint fill light that travels along, and a ring on the ground
   const fill = new THREE.PointLight('#b4c8e6', 28, 3.6, 1.4); fill.position.set(0.6, 2.2, 0.6); writer.add(fill);
@@ -168,12 +170,15 @@ export function createWorld(host, mission, state, { quality = 'hoch' } = {}) {
   const guards = {};
   for (const G of state.guards) {
     const rig = makeRig('guard'), grp = rig.group;
-    const torch = new THREE.SpotLight('#dfe8ff', G.lamp ? 120 : 45, 14, 0.42, 0.6, 1.6); torch.position.set(0.15, 1.15, 0); torch.target.position.set(4, 0.2, 0); grp.add(torch, torch.target);
+    const torch = new THREE.SpotLight('#dfe8ff', G.lamp ? 160 : 90, 15, 0.3, 0.45, 1.5); torch.position.set(0.15, 1.15, 0); torch.target.position.set(6, 0.2, 0); grp.add(torch, torch.target);
+    const beamMesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#fff1b8', transparent: true, opacity: 0.17, depthWrite: false, side: THREE.DoubleSide }));
+    const bubble = makeBubble(); bubble.position.set(0, 2.75, 0); grp.add(bubble);
+    scene.add(beamMesh);
     const coneMesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#cfd8e3', transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
     const nearMesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#cfd8e3', transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
     const icon = makeIcon(); icon.position.set(0, 2.3, 0); grp.add(icon);
     scene.add(grp, coneMesh, nearMesh);
-    guards[G.id] = { grp, rig, coneMesh, nearMesh, icon, torch, last: [G.x, G.y] };
+    guards[G.id] = { grp, rig, coneMesh, nearMesh, beamMesh, bubble, icon, torch, last: [G.x, G.y], lastState: G.state, says: 0, sayT: 0 };
   }
   const pathLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: '#d6f34a', dashSize: 0.3, gapSize: 0.2, transparent: true, opacity: 0.8 }));
   scene.add(pathLine);
@@ -226,6 +231,10 @@ export function createWorld(host, mission, state, { quality = 'hoch' } = {}) {
     if (wp) writer.rotation.y = -Math.atan2(wp.y - s.writer.y, wp.x - s.writer.x);
     const spd = { schleichen: 1.3, gehen: 2.4, rennen: 4.6 }[s.writer.mode];
     marker.material.opacity = s.writer.hidden ? 0.25 : 0.55;
+    // noise rings: as large as the radius in which guards hear the writer
+    noiseT -= dtFrame;
+    if (s.writer.noise > 0.05 && noiseT <= 0) { const r = rings.find((x) => x.life <= 0) ?? rings[0]; r.life = 0.7; r.max = s.writer.noise; r.mesh.position.set(s.writer.x, 0.06, s.writer.y); noiseT = s.writer.mode === 'rennen' ? 0.28 : 0.45; }
+    for (const r of rings) { if (r.life <= 0) { r.mesh.visible = false; continue; } r.life -= dtFrame; const k = 1 - r.life / 0.7; r.mesh.visible = true; r.mesh.scale.setScalar(Math.max(0.05, k * r.max)); r.mesh.material.opacity = 0.5 * (1 - k); }
     if (s.writer.painting) { const sp = mission.spots.find((x) => x.id === s.writer.painting.spot); writer.rotation.y = -Math.atan2(sp.face.y - sp.y, sp.face.x - sp.x); }
     animateRig(writerRig, { moving: s.writer.moving, speed: spd, crouch: !s.writer.painting && (s.writer.mode === 'schleichen' || s.writer.hidden) ? 1 : 0, painting: !!s.writer.painting }, dtFrame);
     // guards
@@ -235,10 +244,18 @@ export function createWorld(host, mission, state, { quality = 'hoch' } = {}) {
       o.grp.position.copy(W(G.x, G.y)); o.grp.rotation.y = -G.facing;
       animateRig(o.rig, { moving: moved > 1e-4, speed: G.state === 'alarm' ? 3.9 : 1.5, alert: G.state !== 'ruhig' }, dtFrame);
       const c = viewCone(s, G), col = G.state === 'alarm' ? '#ff4a3d' : G.state === 'misstrauisch' ? '#ffd23f' : '#cfd8e3';
-      o.coneMesh.visible = o.nearMesh.visible = cones;
-      if (cones) { setFan(o.coneMesh.geometry, c.x, c.y, c.facing, c.half, c.range); setFan(o.nearMesh.geometry, c.x, c.y, c.facing, c.half, c.near); o.coneMesh.material.color.set(col); o.nearMesh.material.color.set(col); }
+      o.coneMesh.visible = o.nearMesh.visible = o.beamMesh.visible = cones;
+      if (cones) { setFan(o.coneMesh.geometry, c.x, c.y, c.facing, c.half, c.range); setFan(o.nearMesh.geometry, c.x, c.y, c.facing, c.half, c.near); setFan(o.beamMesh.geometry, c.x, c.y, c.beam.dir, c.beam.half, c.beam.range, 0.07); o.coneMesh.material.color.set(col); o.nearMesh.material.color.set(col); }
       drawIcon(o.icon, G.state);
+      // the torch light points exactly where the rule's beam points
+      const off = c.beam.dir - G.facing; o.torch.target.position.set(Math.cos(off) * 6, 0.2, Math.sin(off) * 6); o.torch.distance = c.beam.range + 2;
       o.torch.color.set(G.state === 'alarm' ? '#ffd9d0' : '#dfe8ff');
+      // speech bubbles when the state changes
+      if (G.state !== o.lastState) {
+        const lines = G.state === 'misstrauisch' ? (o.lastState === 'alarm' ? ['Wohin verschwunden?', 'Weg …'] : ['Hallo?', 'Wer ist da?', 'Hm?', 'Was war das?']) : G.state === 'alarm' ? ['Stehen bleiben!', 'Da ist jemand!', 'Hey, Sie da!'] : ['Nichts.', 'Wohl eine Katze.', 'Bilde ich mir ein.'];
+        setBubble(o.bubble, lines[o.says++ % lines.length]); o.sayT = 2.6; o.lastState = G.state;
+      }
+      if (o.sayT > 0) { o.sayT -= dtFrame; o.bubble.visible = o.sayT > 0; }
     }
     // decals: redraw when progress changes
     for (const [id, d] of Object.entries(decals)) {
@@ -275,8 +292,8 @@ export function createWorld(host, mission, state, { quality = 'hoch' } = {}) {
   };
 }
 
-function setFan(geom, x, y, facing, half, range) {
-  const n = 18, pts = [0.06];
+function setFan(geom, x, y, facing, half, range, lift = 0.06) {
+  const n = 18, pts = [lift];
   const pos = [];
   for (let i = 0; i < n; i++) {
     const a0 = facing - half + (2 * half * i) / n, a1 = facing - half + (2 * half * (i + 1)) / n;
@@ -370,3 +387,19 @@ const GRAIN = {
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float time; uniform float amount; uniform float vignette; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time * 7.13) * 43758.5453); } void main(){ vec4 c = texture2D(tDiffuse, vUv); c.rgb += (h(vUv * 1000.0) - 0.5) * amount; float d = distance(vUv, vec2(0.5)); c.rgb *= mix(1.0, smoothstep(0.85, 0.25, d), vignette); gl_FragColor = c; }',
 };
+
+function makeBubble() {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 256, height: 64 });
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), depthTest: false, transparent: true }));
+  sprite.scale.set(2.4, 0.6, 1); sprite.visible = false; sprite.userData = { canvas }; sprite.renderOrder = 10;
+  return sprite;
+}
+function setBubble(sprite, text) {
+  const { canvas } = sprite.userData, ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 256, 64); ctx.font = '600 26px system-ui, sans-serif';
+  const w = Math.min(248, ctx.measureText(text).width + 28);
+  ctx.fillStyle = 'rgba(14,16,20,.88)'; ctx.strokeStyle = 'rgba(236,232,222,.6)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect((256 - w) / 2, 6, w, 46, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ece8de'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 128, 30);
+  sprite.material.map.needsUpdate = true; sprite.visible = true;
+}
