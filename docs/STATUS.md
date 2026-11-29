@@ -14,7 +14,7 @@
 | **C03 Stil-Resolver:** Bubble, Straight, Blockbuster; Wildstyle nur als Studie | implementiert, unkalibriert | Claude | in C04 weiterführen | Owner: Optik |
 | **Creator 0.1/0.2** (D-016, D-017): Wort → Brief → 4 Vorschläge → Export, Graffiti-Engine auf Skeletten | implementiert, unter `/creator/` | Claude | Skelette ↔ Master verknüpfen (mit C04/C05) | Owner: Optik |
 | **Font-Generator** (D-018): Tags, Throw-ups, Pieces, Bombings aus lizenzierten Fonts fürs Spiel | unter `/generator/`: 23 Fonts (OFL/Apache, unverändert, Hash geprüft; 8 Tag, 10 Throw-up, 11 Piece), 4 Formate × 4 Vorschläge, Export SVG/PNG/Spiel-JSON | Claude | Owner-Sichtung; Spiel-Anbindung; weitere Fonts nach Lizenzprüfung | Owner: Optik |
-| **Spiel NIGHTSHIFT** (D-020): Echtzeit-Schleich-Taktik im Graffiti-Genre, `docs/GAME_DESIGN_01.md` | **„Depot Nord“ 0.1** unter `/mission/`: Voxel-Grafik (düster, Flutlicht, Schatten, Dunst, Bloom), ein Writer, 3 Wachen mit Sichtkegel und 3 Zuständen, Licht als Spielregel, 3 Zugänge (Lücke, Tor mit Schlüssel, Mauer mit Leiter), Malen in Echtzeit mit Font-Generator-Arbeiten, Flucht-Sequenz, 3 Schwierigkeitsgrade, Speichern, Auswertung mit Sternen und Fotos. Prototyp 0.1 (`/spiel/`, D-019) bleibt als Vorstufe | Claude (Code, Recherche), ChatGPT (Recherche-Ergänzung) | Owner spielt; Balance; M2 (zweiter Writer, Ablenkung, Kameras, Grad „Wholecar“) | Owner: Spielgefühl, Optik |
+| **Spiel NIGHTSHIFT** (D-020): Echtzeit-Schleich-Taktik im Graffiti-Genre, `docs/GAME_DESIGN_01.md` | **„Depot Nord“ 0.1** unter `/mission/`: Voxel-Grafik (düster, Flutlicht, Schatten, Dunst, Bloom; Grafik-Durchgang 1: animierte Figuren, detaillierte Waggons, Umgebungsverdeckung, Körnung, Gelände-Details, Flucht durch Brache und Gasse, Qualität Hoch/Niedrig), ein Writer, 3 Wachen mit Sichtkegel und 3 Zuständen, Licht als Spielregel, 3 Zugänge (Lücke, Tor mit Schlüssel, Mauer mit Leiter), Malen in Echtzeit mit Font-Generator-Arbeiten, Flucht-Sequenz, 3 Schwierigkeitsgrade, Speichern, Auswertung mit Sternen und Fotos. Prototyp 0.1 (`/spiel/`, D-019) bleibt als Vorstufe | Claude (Code, Recherche), ChatGPT (Recherche-Ergänzung) | Owner spielt; Balance; M2 (zweiter Writer, Ablenkung, Kameras, Grad „Wholecar“) | Owner: Spielgefühl, Optik |
 | **C04 Beziehungen & Vier-Konzept-Generierung** | nicht begonnen (nur Spezifikation) | Claude | starten | – |
 | **C05 Bearbeiten, Speichern, Export** | nicht begonnen | Claude | nach C04 | – |
 | **C08 Creator-first Studio** | nicht begonnen; Creator 0.1/0.2 ist Vorstufe und wird ersetzt | Claude | nach C05 | – |
@@ -51,7 +51,7 @@ Eine grüne CI ist keine gestalterische oder inhaltliche Abnahme.
 
 ```bash
 npm ci
-npm test                 # Unit- und Abnahmetests (265 am 29.11., mit 23 Fonts)
+npm test                 # Unit- und Abnahmetests (269 am 29.11., mit Grafik-Durchgang 1)
 npm run test:browser     # Prüfstand, Editor, Creator, Archiv, Academy (CHROME=<pfad> setzen)
 npm run perf:editor      # Editor-Antwortzeiten
 ```

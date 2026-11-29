@@ -3,6 +3,17 @@
 
 
 
+
+## 2026-11-29 — „Depot Nord“ graphics pass 1 (Claude)
+
+- **Figures:** finer voxels (3.5 cm), built from torso, legs and arms on pivots; walk, sneak, run and paint animations; writer with hood, scarf, backpack, cargo trousers and can; guards with cap, reflective band and torch. The writer gets a faint fill light and a ground ring so the player always finds them; standing upright while painting.
+- **Wagons:** buffers, coupler, end ladders, grab rails, marker lights, roof dirt, fictional number plate, grime streaks under the windows, varied rust; faded traces on the sides (buffed patches and abstract strokes – no letters, no names).
+- **Light:** light shafts as soft shader cones that fade towards the ground and edges; ambient occlusion (GTAO) on „Hoch“; film grain and vignette; one flickering workshop lamp; graphics quality „Hoch“/„Niedrig“ in the planning (stored; phones start on „Niedrig“; browser checks use „Niedrig“).
+- **Terrain:** ballast stones, litter on the wasteland, weed tufts, pallets, tyres, rubbish bags, a cable duct along the yard edge, track signals – all low decoration, walkable cells stay walkable.
+- **Escape:** construction fence over the wasteland, then an alley between houses with lit windows and bins, city glow on the horizon; animated runner and pursuer.
+- Fix: graffiti decal no longer drawn over the writer (no depth offset); camera keys work while paused.
+- Tests: `tests/game-voxels.test.js` (4: meshing, figures, wagon, props and budgets); 269/269. The old single-mesh figure is removed.
+
 ## 2026-11-29 — 18 more graffiti fonts (Claude)
 
 - Owner asked for more choice. Added 18 fonts from the Google Fonts repository, unmodified, hash-pinned, with licence text: Rock Salt, Chewy (Apache 2.0); Knewave, Mansalva, Caveat Brush, Gochi Hand, Lacquer, Bagel Fat One, Titan One, Rubik Wet Paint, Kavoon, Freckle Face, Bowlby One, Black Ops One, Rubik Spray Paint, Faster One, Rubik Dirt, Bangers (SIL OFL 1.1). Now 23 fonts: 8 for tags, 10 for throw-ups, 11 for pieces.
