@@ -2,7 +2,7 @@
 
 **Status:** Lernblätter Version 1 (Entwurf), vom Owner übergeben am 29.11.2026. Nicht inhaltlich geprüft, nicht druckfreigegeben.
 **Herkunft:** vom Owner (MrPavian) mit ChatGPT entwickelt; im Chat übergeben als WebP, 1536 × 1024. Die Dateien liegen unverändert hier, die SHA-256 der übergebenen Dateien stehen in `manifest.json`. In `thumbs/` liegen Vorschaubilder mit 480 px Breite.
-**Vorhanden:** a, b, c, d, e, p, q, r, s, t (10 von 26). Die übrigen Blätter folgen.
+**Vorhanden:** a–j, p–t (15 von 26). Die übrigen Blätter folgen.
 
 ## Wofür diese Bilder gelten
 
@@ -17,6 +17,8 @@
   - **b, d:** „Auge (Innenraum)“ statt Punze. Die Höhe H = 100 % schließt die Oberlänge ein; x-Höhe und Oberlängenlinie fehlen im Raster. „Entsteht aus einer senkrechten Aufwärtsbewegung“ (b) ist eine Aussage zur Strichfolge, die ein Bild nicht belegt.
   - **p, q:** H = 100 % schließt die Unterlänge ein; Grundlinie und x-Höhe fehlen im Raster. „Abstrich“ steht beim q als Bauteilname.
   - **t:** „Erst den Stamm, dann den Querbalken“ ist eine Strichfolge, die ein Bild nicht belegt.
+  - **h:** „Abgang (Unterlänge)“ – das h hat keine Unterlänge; der rechte Stamm endet auf der Grundlinie.
+  - **i:** „Auge/Innenraum (keins)“ ist kein Bauteil.
   - **e:** „Auge“ ist beim e der übliche Begriff für den geschlossenen oberen Innenraum – hier richtig.
   - **alle:** Prozentwerte stehen wie allgemeine Regeln da; sie gelten nur für die gezeichnete Form. „Throw-up: schnell“ ist eine Aussage über die Arbeitsweise. Die Duktus-Hinweise beschreiben Bewegungen, die aus einem Bild nicht ablesbar sind.
   
