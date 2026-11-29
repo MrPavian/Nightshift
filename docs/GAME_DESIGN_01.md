@@ -189,7 +189,7 @@ Crew und Wechsel zwischen Writern, Ablenkung (z. B. etwas werfen), Klettern auf 
 
 **Noch offen:** genaue Zeitwerte; ob die Flucht-Sequenz auch bei Entdeckung ohne Verfolgung angeboten wird.
 
-## 10. Rechercheauftrag an ChatGPT
+## 10. Recherche fürs Spiel (Claude, ergänzt durch ChatGPT)
 
 Ziel: das Spiel glaubwürdig in Zeitgefühl, Atmosphäre und Sprache machen, ohne Anleitung zu werden. Quellen: veröffentlichte Interviews, Bücher, Dokumentarfilme, Museums- und Archivtexte; Belegstärke wie im Archiv angeben.
 
@@ -204,4 +204,6 @@ Ziel: das Spiel glaubwürdig in Zeitgefühl, Atmosphäre und Sprache machen, ohn
 - Schlüssel, Werkzeuge oder Methoden für Tore, Türen, Züge oder Sicherheitstechnik.
 - Dienstpläne, Wachzeiten oder Sicherheitsabläufe realer Betreiber.
 
-Ergebnis als Rechercheentwurf unter `research/` mit Quellen; Claude übernimmt daraus nur Spielwerte und Texte.
+**Zuständigkeit (Owner, 29.11.2026):** Die Recherche für das Spiel gehört zu Claudes Aufgaben; ChatGPT kann sie ergänzen. Für Archiv und Academy bleibt es bei der bisherigen Aufteilung.
+
+Ergebnis als Rechercheentwurf unter `research/` mit Quellen und Belegstärke; ins Spiel gehen daraus nur Spielwerte, Atmosphäre und Begriffe.
